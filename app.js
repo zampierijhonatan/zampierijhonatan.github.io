@@ -36,6 +36,12 @@ function atualizar() {
 filme.addEventListener('input', atualizar); atualizar();
 $$('[data-zap]').forEach(a => { a.href = `https://wa.me/${FONE}?text=${encodeURIComponent('Oi, Jhonatan! Vi seu portfólio e quero conversar sobre um projeto.')}`; });
 
+const final = $('.final'), msgFinal = () => {
+  const q = $('input[name=quero]:checked').value, m = q ? `Oi, Jhonatan! Vi seu portfólio e quero criar ${q}.` : 'Oi, Jhonatan! Vi seu portfólio e quero sua ajuda para decidir o que criar.';
+  $('#msg-final').textContent = m; $('#zap-final').href = `https://wa.me/${FONE}?text=${encodeURIComponent(m)}`;
+};
+final.addEventListener('input', msgFinal); msgFinal();
+
 // Duração de cada cena, em alturas de tela.
 const DUR = [3, 2.1, 2.1, 1.9], INI = DUR.map((_, i) => DUR.slice(0, i).reduce((a, b) => a + b, 0)), FIM = 9.1;
 const falas = $$('.fala').map(e => ({ e, c: +e.dataset.cena, de: +e.dataset.de, ate: +e.dataset.ate })), palco = $('#palco'), quadro = $('.quadro');
