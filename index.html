@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Criação de sites em Amparo, SP | Jhonatan Zampieri</title>
+<meta name="description" content="Sites e sistemas para negócios de Amparo e região. O cliente escolhe no site e o pedido chega pronto no seu WhatsApp. Experimente os exemplos em 3D.">
+<link rel="canonical" href="https://zampierijhonatan.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Jhonatan Zampieri | Sites para negócios de Amparo">
+<meta property="og:description" content="Seu cliente escolhe no site. O pedido chega pronto no seu WhatsApp.">
+<meta property="og:url" content="https://zampierijhonatan.github.io/">
+<meta property="og:image" content="https://zampierijhonatan.github.io/img/compartilhar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f5cff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Person","@id":"https://zampierijhonatan.github.io/#jhonatan","name":"Jhonatan Zampieri","jobTitle":"Desenvolvedor de sites e sistemas","url":"https://zampierijhonatan.github.io/","sameAs":["https://github.com/zampierijhonatan","https://www.linkedin.com/in/jhonatan-zampieri-b2779726b/"]},
+{"@type":"ProfessionalService","name":"Jhonatan Zampieri, sites e sistemas","url":"https://zampierijhonatan.github.io/","image":"https://zampierijhonatan.github.io/img/compartilhar.jpg","telephone":"+55 19 99489-3504","founder":{"@id":"https://zampierijhonatan.github.io/#jhonatan"},"address":{"@type":"PostalAddress","addressLocality":"Amparo","addressRegion":"SP","addressCountry":"BR"},"areaServed":"Amparo e região"}
+]}
+</script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<main id="conteudo">
+<div class="viagem" id="viagem">
+  <canvas id="tela" aria-hidden="true"></canvas>
+  <section class="parada abertura" data-ramo="inicio">
+    <header class="topo">
+      <a class="marca" href="#conteudo">Jhonatan Zampieri</a>
+      <nav aria-label="Principal"><a href="#plato">Projetos</a><a href="#como">Como funciona</a><a href="#sobre">Sobre mim</a></nav>
+      <a class="botao" data-zap href="https://wa.me/5519994893504"><span class="longo">Chamar no&nbsp;</span>WhatsApp</a>
+    </header>
+    <div class="titulo">
+      <h1>Sites e sistemas que as pessoas gostam de usar</h1>
+      <p>Sou o Jhonatan e crio para negócios de Amparo e região. Role para passear pelos projetos ou escolha um.</p>
+      <nav class="atalhos" aria-label="Projetos"><a href="#plato">Platô</a><a href="#festas">Festas</a><a href="#marcenaria">Marcenaria</a><a href="#unhas">Unhas</a><a href="#solar">Energia solar</a><a href="#guarita">Guarita</a></nav>
+    </div>
+  </section>
+  <section class="parada" id="plato" data-ramo="plato">
+    <div class="fixo"><div class="painel">
+      <img class="reserva" src="img/plato-celular.webp" alt="Página inicial do Platô no celular" width="800" height="800" loading="lazy">
+        <h2>Platô, meu sistema para restaurantes</h2>
+        <p>Cardápio digital, delivery, mesas com QR Code, reservas, cozinha e pagamentos no mesmo lugar. Criei a plataforma e ela está no ar.</p>
+        <ul><li>10 estilos de cardápio</li><li>Pix e cartão pelo Mercado Pago</li><li>Aplicativos Android para gestão e equipe</li></ul>
+        <a class="botao" href="https://www.platoapp.com.br/" target="_blank" rel="noopener">Conhecer o Platô</a>
+    </div></div>
+  </section>
+  <section class="parada" id="festas" data-ramo="festa">
+    <div class="fixo"><div class="painel">
+      <img class="reserva" src="img/cena-festa.webp" alt="" width="800" height="800" loading="lazy">
+        <h2>Monte sua festa</h2>
+        <fieldset><legend>Cardápio</legend><div class="fotos">
+          <label><input type="radio" name="menu" value="salgados" checked><img src="img/festa-2.webp" alt="" width="120" height="120"><span>Salgados</span></label>
+          <label><input type="radio" name="menu" value="pizza"><img src="img/festa-3.webp" alt="" width="120" height="120"><span>Pizza</span></label>
+          <label><input type="radio" name="menu" value="crepe"><img src="img/festa-crepe.webp" alt="" width="120" height="120"><span>Crepe</span></label>
+          <label><input type="radio" name="menu" value="espetos"><img src="img/festa-espetos.webp" alt="" width="120" height="120"><span>Espetos</span></label>
+        </div></fieldset>
+        <label class="faixa"><span>Convidados <output id="v-gente">40</output></span><input type="range" id="gente" min="10" max="120" step="5" value="40"></label>
+        <div class="zap" aria-live="polite"><p class="zap-topo">No WhatsApp da empresa chegaria:</p><p class="balao" data-msg="festa">Oi! Quero uma festa para 40 convidados com cardápio de salgados. Vocês têm data?</p></div>
+    </div></div>
+  </section>
+  <section class="parada" id="marcenaria" data-ramo="moveis">
+    <div class="fixo"><div class="painel">
+      <img class="reserva" src="img/cena-moveis.webp" alt="" width="800" height="800" loading="lazy">
+        <h2>Planeje seu ambiente</h2>
+        <fieldset><legend>Ambiente</legend><div class="opcoes">
+          <label><input type="radio" name="ambiente" value="cozinha" checked><span>Cozinha</span></label>
+          <label><input type="radio" name="ambiente" value="quarto"><span>Quarto</span></label>
+          <label><input type="radio" name="ambiente" value="sala"><span>Sala</span></label></div></fieldset>
+        <fieldset><legend>Madeira</legend><div class="opcoes cores">
+          <label><input type="radio" name="madeira" value="clara"><i style="--c:#c99d68"></i><span>Clara</span></label>
+          <label><input type="radio" name="madeira" value="média" checked><i style="--c:#8a4b2a"></i><span>Média</span></label>
+          <label><input type="radio" name="madeira" value="escura"><i style="--c:#40261c"></i><span>Escura</span></label></div></fieldset>
+        <label class="chave"><input type="checkbox" id="portas"><span>Abrir as portas</span></label>
+        <div class="zap" aria-live="polite"><p class="zap-topo">No WhatsApp da empresa chegaria:</p><p class="balao" data-msg="moveis">Oi! Quero um orçamento de cozinha planejada em madeira média.</p></div>
+    </div></div>
+  </section>
+  <section class="parada" id="unhas" data-ramo="unhas">
+    <div class="fixo"><div class="painel">
+      <img class="reserva" src="img/cena-unhas.webp" alt="" width="800" height="800" loading="lazy">
+        <h2>Escolha seu esmalte</h2>
+        <fieldset><legend>Cor</legend><div class="opcoes cores">
+          <label><input type="radio" name="cor" value="vermelho" data-c="#c3102f" checked><i style="--c:#c3102f"></i><span>Vermelho</span></label>
+          <label><input type="radio" name="cor" value="rosa" data-c="#ef7fa5"><i style="--c:#ef7fa5"></i><span>Rosa</span></label>
+          <label><input type="radio" name="cor" value="vinho" data-c="#5b0f2a"><i style="--c:#5b0f2a"></i><span>Vinho</span></label>
+          <label><input type="radio" name="cor" value="azul" data-c="#2449c8"><i style="--c:#2449c8"></i><span>Azul</span></label></div></fieldset>
+        <fieldset><legend>Formato</legend><div class="opcoes">
+          <label><input type="radio" name="formato" value="quadrado"><span>Quadrado</span></label>
+          <label><input type="radio" name="formato" value="oval" checked><span>Oval</span></label>
+          <label><input type="radio" name="formato" value="amendoado"><span>Amendoado</span></label></div></fieldset>
+        <div class="zap" aria-live="polite"><p class="zap-topo">No WhatsApp da empresa chegaria:</p><p class="balao" data-msg="unhas">Oi! Quero marcar unhas na cor vermelho com formato oval. Qual horário você tem?</p></div>
+    </div></div>
+  </section>
+  <section class="parada" id="solar" data-ramo="solar">
+    <div class="fixo"><div class="painel">
+      <img class="reserva" src="img/cena-solar.webp" alt="" width="800" height="800" loading="lazy">
+        <h2>Teste sua conta de luz</h2>
+        <label class="faixa"><span>Conta por mês <output id="v-conta">R$ 400</output></span><input type="range" id="conta" min="100" max="1500" step="50" value="400"></label>
+        <label class="faixa"><span>E se ela caísse <output id="v-queda">30%</output></span><input type="range" id="queda" min="10" max="60" step="10" value="30"></label>
+        <p class="nota">Cenário hipotético. Não calcula economia real nem o tamanho do sistema.</p>
+        <div class="zap" aria-live="polite"><p class="zap-topo">No WhatsApp da empresa chegaria:</p><p class="balao" data-msg="solar">Oi! Minha conta de luz é R$ 400 por mês. Quero saber se faz sentido instalar energia solar.</p></div>
+    </div></div>
+  </section>
+  <section class="parada" id="guarita" data-ramo="guarita">
+    <div class="fixo"><div class="painel">
+      <img class="reserva" src="img/cena-guarita.webp" alt="" width="800" height="800" loading="lazy">
+    <h2>Guarita, controle de entregas em condomínio</h2>
+    <p>A portaria marca a casa no mapa 3D, o morador autoriza pelo WhatsApp e o trajeto do entregador é acompanhado por GPS. Toque em uma casa e veja a ideia funcionando.</p>
+    <div class="casas" role="group" aria-label="Casas do condomínio"><button data-casa="0">Casa 1</button><button data-casa="1">Casa 2</button><button data-casa="2">Casa 3</button><button data-casa="3">Casa 4</button><button data-casa="4">Casa 5</button><button data-casa="5">Casa 6</button></div>
+    <p class="estado" id="estado" aria-live="polite">Escolha uma casa para começar.</p>
+    </div></div>
+  </section>
+</div>
+
+<section class="treino"><h2>Apotraining, app de treino</h2><p>Mostra o treino do dia, registra as cargas e avisa quando você bate um recorde.</p><a href="https://app-para-treino.vercel.app/" target="_blank" rel="noopener">Abrir o Apotraining</a></section>
+
+<section class="como" id="como">
+  <h2>Como a gente faz o seu</h2>
+  <ol>
+    <li><h3>Você me conta</h3><p>O que você vende, quem compra e o que seus clientes mais perguntam.</p></li>
+    <li><h3>Você testa</h3><p>Monto uma prévia para você abrir no seu celular e dizer o que mudar.</p></li>
+    <li><h3>A gente publica</h3><p>Com tudo aprovado, o site vai para o ar com os seus contatos.</p></li>
+  </ol>
+</section>
+
+<section class="sobre" id="sobre">
+  <h2>Sou de Amparo e atendo você direto</h2>
+  <p>Meu nome é Jhonatan Zampieri. Trabalho com tecnologia desde 2019, comecei consertando computadores e hoje crio sites e sistemas. Também curso Engenharia de Software. Do primeiro contato à publicação, você fala comigo.</p>
+</section>
+
+<section class="final">
+  <h2>O que o seu cliente escolheria no seu site?</h2>
+  <a class="botao" data-zap href="https://wa.me/5519994893504">Chamar no WhatsApp</a>
+</section>
+</main>
+<footer><p>Jhonatan Zampieri, Amparo, SP. <span class="fone">(19) 99489-3504</span></p><p><a href="https://github.com/zampierijhonatan">GitHub</a><a href="https://www.linkedin.com/in/jhonatan-zampieri-b2779726b/">LinkedIn</a></p><p class="nota">Os exemplos de festas, marcenaria, unhas e energia solar são demonstrações, sem relação com empresas reais. As fotos de comida são ilustrações geradas por IA.</p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
