@@ -1,67 +1,75 @@
-const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const FONE = '5519994893504';
-const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const nomes = { inicio: '', plato: ' o Platô', festa: ' o exemplo de festas', moveis: ' o exemplo de marcenaria', unhas: ' o exemplo de unhas', solar: ' o exemplo de energia solar', guarita: ' o Guarita' };
-const paradas = $$('.parada');
-let ramo = 'inicio', cenas = null;
-const real = n => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
-const val = n => $(`input[name=${n}]:checked`).value;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const FONE = '5519994893504', calmo = matchMedia('(prefers-reduced-motion: reduce)').matches, filme = $('#filme'), raiz = $('#mundo').style;
+let cena3d = null, cena = 0;
 
-function estado() {
-  return { menu: val('menu'), gente: +$('#gente').value, ambiente: val('ambiente'), madeira: val('madeira'),
-    portas: $('#portas').checked, cor: $('input[name=cor]:checked').dataset.c, nomeCor: val('cor'), formato: val('formato'),
-    conta: +$('#conta').value, queda: +$('#queda').value };
+// Pedido ao vivo: celular, cozinha e caixa usam os mesmos dados.
+const pratos = [['Coxinha', 9, 'prato-coxinha'], ['Pizza', 48, 'prato-pizza'], ['Crepe', 22, 'prato-crepe'], ['Espeto', 18, 'prato-espeto']];
+let total = 1284, visto = total, qtd = 31, mexeu = false, viu = false;
+let fila = [{ m: 'Mesa 3', p: '2 pizzas', o: 'Sem cebola', t: 312 }, { m: 'Delivery', p: '6 coxinhas', o: 'Enviar guardanapos', t: 95 }, { m: 'Mesa 11', p: '4 espetos', o: 'Ao ponto', t: 61 }, { m: 'Retirada', p: '3 crepes', o: 'Paga no Pix', t: 22 }];
+const status = (t, p) => { $('#status').textContent = t; $('#barra').style.setProperty('--p', p + '%'); }, tempo = t => `${String(t / 60 | 0).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
+$('#menu').innerHTML = pratos.map(([n, v, f], i) => `<button class="item" data-i="${i}" aria-label="Pedir ${n} R$ ${v}"><img src="img/${f}.webp" alt="" width="72" height="72"><span><b>${n}</b> R$ ${v}</span><i aria-hidden="true">+</i></button>`).join('');
+function pintar() {
+  $('#fila').innerHTML = fila.map((p, i) => `<article class="ped${p.seu ? ' seu' : ''}"><div><span>${p.m}</span><time>${tempo(p.t)}</time></div><p>${p.p}</p><small>${p.o}</small><button data-pronto="${i}" aria-label="Marcar pronto: ${p.m}, ${p.p}">Marcar pronto</button></article>`).join('');
+  $('#n').textContent = fila.length ? `${fila.length} ${fila.length > 1 ? 'pedidos' : 'pedido'} na fila` : 'Fila vazia';
 }
-function mensagem(ramo, e) {
-  if (ramo === 'festa') return `Oi! Quero uma festa para ${e.gente} convidados com cardápio de ${e.menu}. Vocês têm data?`;
-  if (ramo === 'moveis') return `Oi! Quero um orçamento de ${{ cozinha: 'cozinha planejada', quarto: 'guarda-roupa planejado', sala: 'painel para sala' }[e.ambiente]} em madeira ${e.madeira}.`;
-  if (ramo === 'unhas') return `Oi! Quero marcar unhas na cor ${e.nomeCor} com formato ${e.formato}. Qual horário você tem?`;
-  return `Oi! Minha conta de luz é ${real(e.conta)} por mês. Quero saber se faz sentido instalar energia solar.`;
+async function pedir(i) {
+  const [n, v] = pratos[i], nome = '1 ' + n.toLowerCase(); status(`${n}: pedido enviado`, 35);
+  // A comanda sai do celular e atravessa a profundidade até a cozinha.
+  if (!calmo) {
+    const c = document.createElement('div'), r = $(`[data-i="${i}"]`), x = $('.fone').offsetLeft + 90, y = $('.fone').offsetTop + r.offsetTop + 20, cz = $('.coz'); c.className = 'voa'; c.textContent = nome; $('#mundo').append(c);
+    await c.animate([{ transform: `translate3d(${x}px,${y}px,215px) scale(.7)` }, { transform: `translate3d(${(x + cz.offsetLeft) / 2 + 60}px,-190px,430px) scale(1.25)`, offset: .45 }, { transform: `translate3d(${cz.offsetLeft + 60}px,${cz.offsetTop + 120}px,12px) scale(1)` }], { duration: 950, easing: 'cubic-bezier(.4,0,.2,1)' }).finished; c.remove();
+  }
+  fila = [{ m: 'Mesa 7', p: nome, o: 'Seu pedido', t: 0, seu: true }, ...fila].slice(0, 6); total += v; qtd++; $('#qt').textContent = qtd + ' pedidos'; pintar(); cena3d?.pulsar();
+  if (!calmo) $('#fila').firstElementChild.animate([{ transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 450, easing: 'cubic-bezier(.2,1.6,.4,1)' });
+  status('Na cozinha. Marque pronto na comanda verde', 65);
 }
+$('#menu').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { mexeu = true; pedir(+b.dataset.i); } });
+$('#fila').addEventListener('click', e => { const b = e.target.closest('[data-pronto]'); if (!b) return; mexeu = true; const [p] = fila.splice(+b.dataset.pronto, 1); pintar(); $('#fila button')?.focus({ preventScroll: true }); status(p.seu ? 'Seu pedido está pronto!' : `${p.m}: pedido entregue`, p.seu ? 100 : 0); });
+pintar(); setInterval(() => { if (cena !== 2) return; fila.forEach(p => p.t++); $$('.ped time').forEach((t, i) => { t.textContent = tempo(fila[i].t); }); }, 1000);
+
+// Escolhas que viram mensagem
 function atualizar() {
-  const e = estado();
-  $('#v-gente').value = e.gente;
-  $('#v-conta').value = real(e.conta);
-  $('#v-queda').value = `${e.queda}% (${real(e.conta * e.queda / 100)})`;
-  $$('[data-msg]').forEach(m => { const t = mensagem(m.dataset.msg, e);
-  if (m.textContent.trim() !== t) { m.textContent = t; m.classList.remove('novo'); void m.offsetWidth; m.classList.add('novo'); } });
-  cenas?.mudar(e);
+  const m = $('input[name=madeira]:checked').value, g = +$('#gente').value; $('#v-gente').value = g;
+  $('[data-msg=madeira]').textContent = `Oi! Quero um orçamento de cozinha planejada em madeira ${m}.`; $('[data-msg=festa]').textContent = `Oi! Quero uma festa para ${g} convidados. Vocês têm data?`;
+  cena3d?.madeira(m); cena3d?.convidados(g);
 }
-function links() {
-  $$('[data-zap]').forEach(a => a.href = `https://wa.me/${FONE}?text=${encodeURIComponent(`Oi, Jhonatan! Vi seu portfólio${nomes[ramo] && ' e gostei d' + nomes[ramo].trim()}. Quero conversar sobre um site.`)}`);
-}
-// Mostra só o painel da parada em que a câmera está.
-function andar(p) {
-  const largo = innerWidth > 900;
-  paradas.forEach((s, i) => { const x = $('.painel', s); if (!x) return; const o = Math.max(0, 1 - Math.abs(p - i) * 2.6); x.style.opacity = largo ? o : ''; x.inert = largo && o < .05; });
-  const n = paradas[Math.round(p)].dataset.ramo;
-  if (n !== ramo) { ramo = n; links(); $('meta[name=theme-color]').content = getComputedStyle(paradas[Math.round(p)]).getPropertyValue('--fundo').trim(); }
-}
-$('#viagem').addEventListener('input', atualizar);
+filme.addEventListener('input', atualizar); atualizar();
+$$('[data-zap]').forEach(a => { a.href = `https://wa.me/${FONE}?text=${encodeURIComponent('Oi, Jhonatan! Vi seu portfólio e quero conversar sobre um projeto.')}`; });
 
-// Guarita: simulação local, sem dados reais
-let vez = 0, condo = null;
-const espera = ms => new Promise(r => setTimeout(r, ms));
-async function entregar(i) {
-  const v = ++vez, diz = t => $('#estado').textContent = t;
-  $$('[data-casa]').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
-  diz(`Pedido enviado ao morador da casa ${i + 1}.`); condo?.casa(i, 'espera');
-  await espera(1600); if (v !== vez) return;
-  diz('Morador liberou. Entregador a caminho.'); condo?.casa(i, 'livre');
-  await (condo ? condo.levar(i) : espera(1500)); if (v !== vez) return;
-  diz(`Entrega feita na casa ${i + 1}.`);
+// Duração de cada cena, em alturas de tela.
+const DUR = [3, 2.1, 2.1, 1.9], INI = DUR.map((_, i) => DUR.slice(0, i).reduce((a, b) => a + b, 0)), FIM = 9.1;
+const falas = $$('.fala').map(e => ({ e, c: +e.dataset.cena, de: +e.dataset.de, ate: +e.dataset.ate })), palco = $('#palco'), quadro = $('.quadro');
+const suave = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+const posicao = () => Math.max(0, Math.min(FIM, -filme.getBoundingClientRect().top / quadro.offsetHeight));
+let mx = 0, my = 0, x = 0, y = 0; addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; } });
+const escala = () => { const w = innerWidth, h = quadro.offsetHeight; raiz.setProperty('--k', w / h < .9 ? Math.min(1, w / 690, h / 1230) : Math.min(1.2, Math.max(.5, Math.min(w / 1640, h / 860)))); };
+function aoQuadro(s) {
+  let i = 3; while (i && s < INI[i]) i--; cena = i; const d = s - INI[i], D = DUR[i];
+  // As luzes apagam no fim de uma cena e acendem na seguinte.
+  const luz = (i ? suave(0, .32, d) : 1) * (i < 3 ? 1 - suave(D - .32, D, d) : 1);
+  falas.forEach(({ e, c, de, ate }) => {
+    const a = de * D, b = ate * D, o = c !== i ? 0 : (de || i ? suave(a + .12, a + .42, d) : 1) * (ate < 1 || i < 3 ? 1 - suave(b - .38, b - .08, d) : 1);
+    e.style.opacity = o; e.style.pointerEvents = o > .5 ? 'auto' : 'none'; e.style.transform = calmo ? '' : `translateY(${((a + b) / 2 - d) * (o ? 26 : 0)}px)`;
+  });
+  // Opacidade nunca zero: o painel fica pintado desde o início e aparece sem engasgo.
+  const p = i === 2 ? luz : 0; palco.style.opacity = Math.max(p, .001); palco.style.pointerEvents = p > .5 ? 'auto' : 'none';
+  if (p) {
+    x += (mx - x) * .06; y += (my - y) * .06; if (!calmo) { raiz.setProperty('--x', x.toFixed(4)); raiz.setProperty('--y', y.toFixed(4)); }
+    visto = Math.abs(total - visto) > .5 ? visto + (total - visto) * .12 : total; $('#total').textContent = 'R$ ' + Math.round(visto).toLocaleString('pt-BR');
+    if (!viu && d > .4) { viu = true; if (!calmo) setTimeout(() => mexeu || pedir(1), 900); }
+  }
+  return { i, k: d / D, luz };
 }
-$$('[data-casa]').forEach(b => b.addEventListener('click', () => entregar(+b.dataset.casa)));
-
-links(); atualizar();
-async function ligar3d() {
-  const v = $('#viagem');
+// Quem navega pelo teclado é levado à cena do campo em foco.
+filme.addEventListener('focusin', e => {
+  if (!filme.classList.contains('viva') || !e.target.matches(':focus-visible')) return; const f = e.target.closest('.fala'), i = f ? +f.dataset.cena : e.target.closest('.palco') ? 2 : -1; if (i < 0 || (f ? +getComputedStyle(f).opacity > .5 : cena === 2)) return;
+  scrollTo({ top: filme.offsetTop + (INI[i] + DUR[i] * (f ? (+f.dataset.de + +f.dataset.ate) / 2 : .5)) * quadro.offsetHeight, behavior: 'instant' });
+});
+async function ligar() {
   try {
-    const m = await import('./cenas.js');
-    const ancora = paradas.find(s => '#' + s.id === location.hash);
-    v.classList.add('viva');
-    cenas = m.mundo($('#tela'), paradas, estado(), calmo, { aoTocar: entregar, aoAndar: andar, aoIr: n => paradas.find(s => s.dataset.ramo === n).scrollIntoView() });
-    condo = cenas.condo; ancora?.scrollIntoView();
-  } catch (x) { v.classList.remove('viva'); console.info('3D indisponível, usando imagens'); }
+    const m = await import('./cenas.js?v=2'), alvo = $(location.hash || '#x'); filme.classList.add('viva'); escala(); addEventListener('resize', escala); aoQuadro(posicao());
+    if (alvo) alvo.scrollIntoView({ behavior: 'instant' });
+    cena3d = await m.filme($('#tela'), { calmo, posicao, aoQuadro }); atualizar();
+  } catch (e) { filme.classList.remove('viva'); falas.forEach(({ e }) => e.removeAttribute('style')); console.info('3D indisponível, usando imagens'); }
 }
-document.readyState === 'complete' ? ligar3d() : addEventListener('load', ligar3d);
+document.readyState === 'complete' ? ligar() : addEventListener('load', ligar);
