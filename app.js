@@ -30,7 +30,7 @@ pintar(); setInterval(() => { if (cena !== 2) return; fila.forEach(p => p.t++); 
 // Escolhas que viram mensagem
 function atualizar() {
   const m = $('input[name=madeira]:checked').value, g = +$('#gente').value; $('#v-gente').value = g;
-  $('[data-msg=madeira]').textContent = `Oi! Quero um orçamento de cozinha planejada em madeira ${m}.`; $('[data-msg=festa]').textContent = `Oi! Quero uma festa para ${g} convidados. Vocês têm data?`;
+  $('[data-msg=madeira]').textContent = `Oi! Quero um orçamento de cozinha planejada ${{ nogueira: 'em nogueira', carvalho: 'em carvalho', verde: 'na cor verde', branco: 'na cor branca' }[m]}.`; $('[data-msg=festa]').textContent = `Oi! Quero uma festa para ${g} convidados. Vocês têm data?`;
   cena3d?.madeira(m); cena3d?.convidados(g);
 }
 filme.addEventListener('input', atualizar); atualizar();
@@ -43,7 +43,7 @@ const final = $('.final'), msgFinal = () => {
 final.addEventListener('input', msgFinal); msgFinal();
 
 // Duração de cada cena, em alturas de tela.
-const DUR = [3, 2.1, 2.1, 1.9], INI = DUR.map((_, i) => DUR.slice(0, i).reduce((a, b) => a + b, 0)), FIM = 9.1;
+const DUR = [2.1, 1.35, 1.4, 1.2], INI = DUR.map((_, i) => DUR.slice(0, i).reduce((a, b) => a + b, 0)), FIM = 6.05;
 const falas = $$('.fala').map(e => ({ e, c: +e.dataset.cena, de: +e.dataset.de, ate: +e.dataset.ate })), palco = $('#palco'), quadro = $('.quadro');
 const suave = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 const posicao = () => Math.max(0, Math.min(FIM, -filme.getBoundingClientRect().top / quadro.offsetHeight));
@@ -52,9 +52,9 @@ const escala = () => { const w = innerWidth, h = quadro.offsetHeight; raiz.setPr
 function aoQuadro(s) {
   let i = 3; while (i && s < INI[i]) i--; cena = i; const d = s - INI[i], D = DUR[i];
   // As luzes apagam no fim de uma cena e acendem na seguinte.
-  const luz = (i ? suave(0, .32, d) : 1) * (i < 3 ? 1 - suave(D - .32, D, d) : 1);
+  const luz = (i ? suave(0, .22, d) : 1) * (i < 3 ? 1 - suave(D - .22, D, d) : 1);
   falas.forEach(({ e, c, de, ate }) => {
-    const a = de * D, b = ate * D, o = c !== i ? 0 : (de || i ? suave(a + .12, a + .42, d) : 1) * (ate < 1 || i < 3 ? 1 - suave(b - .38, b - .08, d) : 1);
+    const a = de * D, b = ate * D, o = c !== i ? 0 : (de || i ? suave(a + .06, a + .26, d) : 1) * (ate < 1 || i < 3 ? 1 - suave(b - .28, b - .06, d) : 1);
     e.style.opacity = o; e.style.pointerEvents = o > .5 ? 'auto' : 'none'; e.style.transform = calmo ? '' : `translateY(${((a + b) / 2 - d) * (o ? 26 : 0)}px)`;
   });
   // Opacidade nunca zero: o painel fica pintado desde o início e aparece sem engasgo.
@@ -62,7 +62,7 @@ function aoQuadro(s) {
   if (p) {
     x += (mx - x) * .06; y += (my - y) * .06; if (!calmo) { raiz.setProperty('--x', x.toFixed(4)); raiz.setProperty('--y', y.toFixed(4)); }
     visto = Math.abs(total - visto) > .5 ? visto + (total - visto) * .12 : total; $('#total').textContent = 'R$ ' + Math.round(visto).toLocaleString('pt-BR');
-    if (!viu && d > .4) { viu = true; if (!calmo) setTimeout(() => mexeu || pedir(1), 900); }
+    if (!viu && d > .25) { viu = true; if (!calmo) setTimeout(() => mexeu || pedir(1), 900); }
   }
   return { i, k: d / D, luz };
 }
@@ -73,7 +73,7 @@ filme.addEventListener('focusin', e => {
 });
 async function ligar() {
   try {
-    const m = await import('./cenas.js?v=2'), alvo = $(location.hash || '#x'); filme.classList.add('viva'); escala(); addEventListener('resize', escala); aoQuadro(posicao());
+    const m = await import('./cenas.js?v=4'), alvo = $(location.hash || '#x'); filme.classList.add('viva'); escala(); addEventListener('resize', escala); aoQuadro(posicao());
     if (alvo) alvo.scrollIntoView({ behavior: 'instant' });
     cena3d = await m.filme($('#tela'), { calmo, posicao, aoQuadro }); atualizar();
   } catch (e) { filme.classList.remove('viva'); falas.forEach(({ e }) => e.removeAttribute('style')); console.info('3D indisponível, usando imagens'); }
