@@ -52,16 +52,20 @@ final.addEventListener('input', msgFinal); msgFinal();
 const DUR = [2.1, 1.35, 1.4, 1.2], INI = DUR.map((_, i) => DUR.slice(0, i).reduce((a, b) => a + b, 0)), FIM = 6.05;
 const falas = $$('.fala').map(e => ({ e, c: +e.dataset.cena, de: +e.dataset.de, ate: +e.dataset.ate })), palco = $('#palco'), quadro = $('.quadro');
 const BASE = [[9, 38, 36], [48, 14, 45], [50, 19, 11], [9, 24, 84]]; // cor atrás do texto no celular, por cena
+const VEU = [[22, 70, 66], [86, 30, 78], [98, 38, 22], [20, 54, 166]], veu = $('#veu'), mistura = (p, q, k) => p.map((v, n) => Math.round(v + (q[n] - v) * k));
+let rumo = 1, antesS = 0; // 1 = descendo, 0 = subindo
 const suave = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 const posicao = () => Math.max(0, Math.min(FIM, -filme.getBoundingClientRect().top / quadro.offsetHeight));
 let mx = 0, my = 0, x = 0, y = 0; addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; } });
 const escala = () => { const w = innerWidth, h = vivo() ? quadro.offsetHeight : w / innerHeight < .9 ? 1e4 : palco.offsetHeight; raiz.setProperty('--k', w / h < .9 ? Math.min(1, w / 690, h / 1230) : Math.min(2.6, Math.max(.5, Math.min(w / 1600, h / 890)))); };
-function aoQuadro(s) {
+function aoQuadro(s, dt = .016) {
   let i = 3; while (i && s < INI[i]) i--; cena = i; const d = s - INI[i], D = DUR[i];
-  // As luzes apagam no fim de uma cena e acendem na seguinte.
-  const luz = (i ? suave(0, .22, d) : 1) * (i < 3 ? 1 - suave(D - .22, D, d) : 1);
+  // No fim de uma cena entra a cor da próxima; na volta, a cor da anterior.
+  const luz = (i ? suave(0, .26, d) : 1) * (i < 3 ? 1 - suave(D - .26, D, d) : 1), j = d > D / 2 ? i : i - 1;
+  if (Math.abs(s - antesS) > .0005) { const r = s > antesS ? 1 : 0; rumo = luz > .98 ? r : rumo + (r - rumo) * Math.min(1, dt * 7); } antesS = s;
+  const cor = mistura(VEU[Math.max(0, j)], VEU[Math.min(3, j + 1)], rumo); veu.style.opacity = 1 - luz; if (luz < 1) veu.style.background = `rgb(${cor})`;
   quadro.style.setProperty('--fim', i === 3 ? luz : 0); // o azul da Platô termina na mesma cor em que o Apotraining começa
-  quadro.style.setProperty('--base', BASE[i].map(v => Math.round(v * luz)).join(' '));
+  quadro.style.setProperty('--base', mistura(cor, BASE[i], luz).join(' '));
   falas.forEach(({ e, c, de, ate }) => {
     const a = de * D, b = ate * D, o = c !== i ? 0 : (de || i ? suave(a + .06, a + .26, d) : 1) * (ate < 1 || i < 3 ? 1 - suave(b - .28, b - .06, d) : 1);
     e.style.opacity = o; e.style.pointerEvents = o > .5 ? 'auto' : 'none'; e.style.transform = calmo ? '' : `translateY(${((a + b) / 2 - d) * (o ? 26 : 0)}px)`;
@@ -87,7 +91,7 @@ if (vivo()) { escala(); addEventListener('scroll', quieto, { passive: true }); q
 async function ligar() {
   if (!vivo()) return;
   try {
-    const m = await import('./cenas.js?v=9');
+    const m = await import('./cenas.js?v=11');
     cena3d = await m.filme($('#tela'), { calmo, posicao, aoQuadro }); atualizar();
   } catch (e) { filme.classList.remove('viva'); falas.forEach(({ e }) => e.removeAttribute('style')); palco.removeAttribute('style'); simples(); console.info('3D indisponível, usando imagens'); }
 }
