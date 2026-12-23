@@ -48,7 +48,7 @@ const falas = $$('.fala').map(e => ({ e, c: +e.dataset.cena, de: +e.dataset.de, 
 const suave = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 const posicao = () => Math.max(0, Math.min(FIM, -filme.getBoundingClientRect().top / quadro.offsetHeight));
 let mx = 0, my = 0, x = 0, y = 0; addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; } });
-const escala = () => { const w = innerWidth, h = quadro.offsetHeight; raiz.setProperty('--k', w / h < .9 ? Math.min(1, w / 690, h / 1230) : Math.min(1.2, Math.max(.5, Math.min(w / 1640, h / 860)))); };
+const escala = () => { const w = innerWidth, h = quadro.offsetHeight; raiz.setProperty('--k', w / h < .9 ? Math.min(1, w / 690, h / 1230) : Math.min(2.6, Math.max(.5, Math.min(w / 1600, h / 890)))); };
 function aoQuadro(s) {
   let i = 3; while (i && s < INI[i]) i--; cena = i; const d = s - INI[i], D = DUR[i];
   // As luzes apagam no fim de uma cena e acendem na seguinte.
@@ -73,7 +73,7 @@ filme.addEventListener('focusin', e => {
 });
 async function ligar() {
   try {
-    const m = await import('./cenas.js?v=5'), alvo = $(location.hash || '#x'); filme.classList.add('viva'); escala(); addEventListener('resize', escala); aoQuadro(posicao());
+    const m = await import('./cenas.js?v=6'), alvo = $(location.hash || '#x'); filme.classList.add('viva'); escala(); addEventListener('resize', escala); aoQuadro(posicao());
     if (alvo) alvo.scrollIntoView({ behavior: 'instant' });
     cena3d = await m.filme($('#tela'), { calmo, posicao, aoQuadro }); atualizar();
   } catch (e) { filme.classList.remove('viva'); falas.forEach(({ e }) => e.removeAttribute('style')); console.info('3D indisponível, usando imagens'); }
