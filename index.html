@@ -29,7 +29,14 @@
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
 <main id="conteudo">
 <div class="filme" id="filme">
-  <script>if (window.WebGL2RenderingContext) document.getElementById('filme').classList.add('viva'); // já nasce na forma final, sem pulo</script>
+  <script>
+    // Com placa de vídeo, já nasce na forma final. Sem placa o 3D travaria a página: fica a versão com imagens.
+    try {
+      const g = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }), d = g && g.getExtension('WEBGL_debug_renderer_info');
+      if (g && !/swiftshader|llvmpipe|software|basic render/i.test(g.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : g.RENDERER))) document.getElementById('filme').classList.add('viva');
+      if (g) g.getExtension('WEBGL_lose_context')?.loseContext();
+    } catch {}
+  </script>
   <span class="marco" id="marcenaria" style="--em:1.35"></span><span class="marco" id="festas" style="--em:2.75"></span><span class="marco" id="pedido" style="--em:4.15"></span><span class="marco" id="plato" style="--em:5.45"></span>
   <div class="quadro">
     <canvas id="tela" aria-hidden="true"></canvas>
