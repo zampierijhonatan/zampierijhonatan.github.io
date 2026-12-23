@@ -54,6 +54,7 @@ function aoQuadro(s) {
   let i = 3; while (i && s < INI[i]) i--; cena = i; const d = s - INI[i], D = DUR[i];
   // As luzes apagam no fim de uma cena e acendem na seguinte.
   const luz = (i ? suave(0, .22, d) : 1) * (i < 3 ? 1 - suave(D - .22, D, d) : 1);
+  quadro.style.setProperty('--fim', i === 3 ? luz : 0); // o azul da Platô termina na mesma cor em que o Apotraining começa
   quadro.style.setProperty('--base', BASE[i].map(v => Math.round(v * luz)).join(' '));
   falas.forEach(({ e, c, de, ate }) => {
     const a = de * D, b = ate * D, o = c !== i ? 0 : (de || i ? suave(a + .06, a + .26, d) : 1) * (ate < 1 || i < 3 ? 1 - suave(b - .28, b - .06, d) : 1);
@@ -75,7 +76,7 @@ filme.addEventListener('focusin', e => {
 });
 async function ligar() {
   try {
-    const m = await import('./cenas.js?v=7'), alvo = $(location.hash || '#x'); filme.classList.add('viva'); escala(); addEventListener('resize', escala); aoQuadro(posicao());
+    const m = await import('./cenas.js?v=8'), alvo = $(location.hash || '#x'); filme.classList.add('viva'); escala(); addEventListener('resize', escala); aoQuadro(posicao());
     if (alvo) alvo.scrollIntoView({ behavior: 'instant' });
     cena3d = await m.filme($('#tela'), { calmo, posicao, aoQuadro }); atualizar();
   } catch (e) { filme.classList.remove('viva'); falas.forEach(({ e }) => e.removeAttribute('style')); console.info('3D indisponível, usando imagens'); }
