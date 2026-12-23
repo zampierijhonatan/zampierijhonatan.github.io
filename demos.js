@@ -1,19 +1,18 @@
 // Demonstrações do Apotraining e da Guarita. Funcionam com ou sem placa de vídeo.
 const $ = (s, e = document) => e.querySelector(s), calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Apotraining: marcar a série registra a carga, sobe a barra de hoje e confere o recorde.
+// Apotraining: a coluna de hoje soma carga x repetições. O contorno é o treino planejado; o preenchido, o que já foi feito.
 {
-  const antes = [45, 50, 50, 55, 60], recorde = Math.max(...antes), teto = 90, passo = 5;
-  const series = [{ kg: 50, r: 12 }, { kg: 60, r: 10 }, { kg: 65, r: 8 }], lista = $('#series'), barras = $('#barras');
+  const antes = [1180, 1290, 1350, 1480, 1600], recorde = Math.max(...antes), teto = 2500, passo = 5, num = v => v.toLocaleString('pt-BR');
+  const series = [{ kg: 50, r: 12 }, { kg: 60, r: 10 }, { kg: 65, r: 8 }], lista = $('#series'), barras = $('#barras'), soma = l => l.reduce((t, s) => t + s.kg * s.r, 0);
   lista.innerHTML = series.map((s, i) => `<li><b>${i + 1}</b><button data-menos="${i}" aria-label="Diminuir carga da série ${i + 1}">−</button><output>${s.kg} kg</output><button data-mais="${i}" aria-label="Aumentar carga da série ${i + 1}">+</button><small>${s.r} rep.</small><button class="feito" data-feito="${i}" aria-pressed="false" aria-label="Marcar série ${i + 1} como feita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></li>`).join('');
-  barras.innerHTML = [...antes, 0].map((v, i) => `<i style="--v:${v / teto}"${i === antes.length ? ' class="hoje"' : ''}><span>${v || ''}</span></i>`).join('');
-  barras.style.setProperty('--r', recorde / teto);
+  barras.innerHTML = antes.map(v => `<i style="--v:${v / teto}"><span>${num(v)}</span></i>`).join('') + '<i class="hoje"><em></em><span></span></i>'; barras.style.setProperty('--r', recorde / teto);
   const pintar = () => {
-    const feitas = series.filter(s => s.ok), melhor = Math.max(0, ...feitas.map(s => s.kg)), bateu = melhor > recorde, hoje = $('.hoje', barras);
+    const feitas = series.filter(s => s.ok), feito = soma(feitas), plano = soma(series), bateu = feito > recorde, hoje = $('.hoje', barras);
     [...lista.children].forEach((li, i) => { const s = series[i]; li.classList.toggle('ok', !!s.ok); $('output', li).value = s.kg + ' kg'; $('.feito', li).setAttribute('aria-pressed', !!s.ok); });
-    hoje.style.setProperty('--v', melhor / teto); hoje.classList.toggle('bateu', bateu); $('span', hoje).textContent = melhor || '';
+    hoje.style.setProperty('--v', plano / teto); $('em', hoje).style.setProperty('--f', plano ? feito / plano : 0); hoje.classList.toggle('bateu', bateu); $('span', hoje).textContent = num(plano);
     const t = $('#treino-status'); t.classList.toggle('bateu', bateu);
-    t.textContent = bateu ? `Novo recorde: ${melhor} kg` : feitas.length ? `${feitas.length} de ${series.length} séries feitas` : 'Marque a primeira série';
+    t.textContent = bateu ? `Novo recorde: ${num(feito)} kg` : feitas.length ? `${feitas.length} de ${series.length} séries, ${num(feito)} kg` : 'Marque a primeira série';
   };
   lista.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; const { menos, mais, feito } = b.dataset;
@@ -38,7 +37,7 @@ const $ = (s, e = document) => e.querySelector(s), calmo = matchMedia('(prefers-
   let m3 = null, vez = 0, alvo = null, tipo = 0, aqui = null, est = {};
   const mover = (x, y, ang, pontos) => { aqui = [x, y, ang, pontos]; if (m3) return m3.mover(x, y, ang, pontos); $('#rota').setAttribute('points', pontos ? pontos.map(tela2).join(' ') : ''); const [cx, cy] = tela2([x, y]).split(','); $('#ponto').setAttribute('cx', cx); $('#ponto').setAttribute('cy', cy); };
   const estado = e => { Object.assign(est, e); m3?.estado(est); };
-  if (viva) new IntersectionObserver((e, o) => { if (!e.at(-1).isIntersecting) return; o.disconnect(); (async () => { try { const m = await import('./cenas.js?v=11'); m3 = await m.condominio($('#maquete'), { calmo, camera, casas, RUA, aoMover: pinar }); m3.estado(est); m3.mover(...aqui); mapa.classList.add('em3d'); } catch (x) { m3 = null; console.info('Maquete em foto', x.message); } })(); }, { rootMargin: '250% 0px' }).observe(mapa);
+  if (viva) new IntersectionObserver((e, o) => { if (!e.at(-1).isIntersecting) return; o.disconnect(); (async () => { try { const m = await import('./cenas.js?v=12'); m3 = await m.condominio($('#maquete'), { calmo, camera, casas, RUA, aoMover: pinar }); m3.estado(est); m3.mover(...aqui); mapa.classList.add('em3d'); } catch (x) { m3 = null; console.info('Maquete em foto', x.message); } })(); }, { rootMargin: '250% 0px' }).observe(mapa);
 
   const cargas = ['da farmácia', 'do mercado', 'da padaria'], marcar = (n, c) => pinos.forEach((b, i) => b.classList.toggle(c, i === n - 1));
   const falar = (quem, t) => { const p = document.createElement('p'); p.className = quem; p.textContent = t; log.append(p); if (!calmo) p.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' }); return p; };
