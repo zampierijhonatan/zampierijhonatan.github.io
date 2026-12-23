@@ -1,5 +1,5 @@
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const FONE = '5519994893504', calmo = matchMedia('(prefers-reduced-motion: reduce)').matches, filme = $('#filme'), raiz = $('#mundo').style;
+const FONE = '5519994893504', calmo = matchMedia('(prefers-reduced-motion: reduce)').matches, filme = $('#filme'), vivo = () => filme.classList.contains('viva'), raiz = $('#mundo').style;
 let cena3d = null, cena = 0;
 
 // Pedido ao vivo: celular, cozinha e caixa usam os mesmos dados.
@@ -19,18 +19,24 @@ async function pedir(i) {
     const c = document.createElement('div'), r = $(`[data-i="${i}"]`), x = $('.fone').offsetLeft + 90, y = $('.fone').offsetTop + r.offsetTop + 20, cz = $('.coz'); c.className = 'voa'; c.textContent = nome; $('#mundo').append(c);
     await c.animate([{ transform: `translate3d(${x}px,${y}px,215px) scale(.7)` }, { transform: `translate3d(${(x + cz.offsetLeft) / 2 + 60}px,-190px,430px) scale(1.25)`, offset: .45 }, { transform: `translate3d(${cz.offsetLeft + 60}px,${cz.offsetTop + 120}px,12px) scale(1)` }], { duration: 950, easing: 'cubic-bezier(.4,0,.2,1)' }).finished; c.remove();
   }
-  fila = [{ m: 'Mesa 7', p: nome, o: 'Seu pedido', t: 0, seu: true }, ...fila].slice(0, 6); total += v; qtd++; $('#qt').textContent = qtd + ' pedidos'; pintar(); cena3d?.pulsar();
+  fila = [{ m: 'Mesa 7', p: nome, o: 'Seu pedido', t: 0, seu: true }, ...fila].slice(0, 6); total += v; qtd++; $('#qt').textContent = qtd + ' pedidos'; if (!vivo()) $('#total').textContent = 'R$ ' + total.toLocaleString('pt-BR'); pintar(); cena3d?.pulsar();
   if (!calmo) $('#fila').firstElementChild.animate([{ transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 450, easing: 'cubic-bezier(.2,1.6,.4,1)' });
   status('Na cozinha. Marque pronto na comanda verde', 65);
 }
 $('#menu').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { mexeu = true; pedir(+b.dataset.i); } });
 $('#fila').addEventListener('click', e => { const b = e.target.closest('[data-pronto]'); if (!b) return; mexeu = true; const [p] = fila.splice(+b.dataset.pronto, 1); pintar(); $('#fila button')?.focus({ preventScroll: true }); status(p.seu ? 'Seu pedido está pronto!' : `${p.m}: pedido entregue`, p.seu ? 100 : 0); });
-pintar(); setInterval(() => { if (cena !== 2) return; fila.forEach(p => p.t++); $$('.ped time').forEach((t, i) => { t.textContent = tempo(fila[i].t); }); }, 1000);
+pintar(); setInterval(() => { if (cena !== 2 && vivo()) return; fila.forEach(p => p.t++); $$('.ped time').forEach((t, i) => { t.textContent = tempo(fila[i].t); }); }, 1000);
 
+// Sem 3D, cada escolha troca a foto da cena.
+function trocar(qual, nome) {
+  const p = $(`[data-troca=${qual}]`), i = p.lastElementChild, novo = `img/sem3d-${nome}.webp`; if (i.getAttribute('src') === novo) return;
+  p.firstElementChild.srcset = `img/sem3d-${nome}-m.webp`; i.src = novo;
+}
 // Escolhas que viram mensagem
 function atualizar() {
   const m = $('input[name=madeira]:checked').value, g = +$('#gente').value; $('#v-gente').value = g;
   $('[data-msg=madeira]').textContent = `Oi! Quero um orçamento de cozinha planejada ${{ nogueira: 'em nogueira', carvalho: 'em carvalho', verde: 'na cor verde', branco: 'na cor branca' }[m]}.`; $('[data-msg=festa]').textContent = `Oi! Quero uma festa para ${g} convidados. Vocês têm data?`;
+  if (!vivo()) { trocar('cozinha', 'cozinha-' + m); trocar('festa', 'festa-' + (g < 30 ? 20 : g < 75 ? 60 : 100)); }
   cena3d?.madeira(m); cena3d?.convidados(g);
 }
 filme.addEventListener('input', atualizar); atualizar();
@@ -49,7 +55,7 @@ const BASE = [[9, 38, 36], [48, 14, 45], [50, 19, 11], [9, 24, 84]]; // cor atr�
 const suave = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 const posicao = () => Math.max(0, Math.min(FIM, -filme.getBoundingClientRect().top / quadro.offsetHeight));
 let mx = 0, my = 0, x = 0, y = 0; addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; } });
-const escala = () => { const w = innerWidth, h = quadro.offsetHeight; raiz.setProperty('--k', w / h < .9 ? Math.min(1, w / 690, h / 1230) : Math.min(2.6, Math.max(.5, Math.min(w / 1600, h / 890)))); };
+const escala = () => { const w = innerWidth, h = vivo() ? quadro.offsetHeight : w / innerHeight < .9 ? 1e4 : palco.offsetHeight; raiz.setProperty('--k', w / h < .9 ? Math.min(1, w / 690, h / 1230) : Math.min(2.6, Math.max(.5, Math.min(w / 1600, h / 890)))); };
 function aoQuadro(s) {
   let i = 3; while (i && s < INI[i]) i--; cena = i; const d = s - INI[i], D = DUR[i];
   // As luzes apagam no fim de uma cena e acendem na seguinte.
@@ -74,13 +80,15 @@ filme.addEventListener('focusin', e => {
   if (!filme.classList.contains('viva') || !e.target.matches(':focus-visible')) return; const f = e.target.closest('.fala'), i = f ? +f.dataset.cena : e.target.closest('.palco') ? 2 : -1; if (i < 0 || (f ? +getComputedStyle(f).opacity > .5 : cena === 2)) return;
   scrollTo({ top: filme.offsetTop + (INI[i] + DUR[i] * (f ? (+f.dataset.de + +f.dataset.ate) / 2 : .5)) * quadro.offsetHeight, behavior: 'instant' });
 });
-const vivo = () => filme.classList.contains('viva'), quieto = () => { if (vivo() && !cena3d) aoQuadro(posicao()); };
-if (vivo()) { escala(); addEventListener('resize', escala); addEventListener('scroll', quieto, { passive: true }); quieto(); }
+const quieto = () => { if (vivo() && !cena3d) aoQuadro(posicao()); };
+const simples = () => { filme.classList.add('simples'); atualizar(); escala(); };
+addEventListener('resize', escala); if (!vivo()) simples();
+if (vivo()) { escala(); addEventListener('scroll', quieto, { passive: true }); quieto(); }
 async function ligar() {
   if (!vivo()) return;
   try {
     const m = await import('./cenas.js?v=9');
     cena3d = await m.filme($('#tela'), { calmo, posicao, aoQuadro }); atualizar();
-  } catch (e) { filme.classList.remove('viva'); falas.forEach(({ e }) => e.removeAttribute('style')); console.info('3D indisponível, usando imagens'); }
+  } catch (e) { filme.classList.remove('viva'); falas.forEach(({ e }) => e.removeAttribute('style')); palco.removeAttribute('style'); simples(); console.info('3D indisponível, usando imagens'); }
 }
 ligar();

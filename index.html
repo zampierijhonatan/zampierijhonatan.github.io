@@ -17,7 +17,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fontes/schibsted.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/bodoni-moda400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=9">
+<link rel="stylesheet" href="estilo.css?v=10">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Person","@id":"https://jhonatanzampieri.com.br/#jhonatan","name":"Jhonatan Zampieri","jobTitle":"Desenvolvedor de sites e sistemas","url":"https://jhonatanzampieri.com.br/","sameAs":["https://github.com/zampierijhonatan","https://www.linkedin.com/in/jhonatan-zampieri-b2779726b/"]},
@@ -45,15 +45,15 @@
       <nav aria-label="Principal"><a href="#plato">Projetos</a><a href="#como">Como funciona</a><a href="#sobre">Sobre mim</a></nav>
       <a class="botao" data-zap href="https://wa.me/5519994893504">Conversar</a>
     </header>
-    <section class="fala" data-cena="0" data-de="0" data-ate=".2"><h1>Sites e sistemas que as pessoas gostam de usar</h1><p>Eu desenho, programo e coloco no ar. Role e as portas se abrem.</p></section>
+    <section class="fala" data-cena="0" data-de="0" data-ate=".2"><picture class="reserva"><source media="(max-aspect-ratio:9/10)" srcset="img/sem3d-abertura-m.webp" width="960" height="1200"><img src="img/sem3d-abertura.webp" alt="Site de marcenaria aberto no navegador, com uma cozinha em 3D saindo da tela" width="1920" height="1080" loading="lazy"></picture><h1>Sites e sistemas que as pessoas gostam de usar</h1><p>Eu desenho, programo e coloco no ar.<span class="so-3d"> Role e as portas se abrem.</span></p></section>
     <section class="fala" data-cena="0" data-de=".15" data-ate="1">
-      <img class="reserva" src="img/marcenaria.webp" alt="Cozinha planejada em 3D com as portas abertas" width="1000" height="1000" loading="lazy">
+      <picture class="reserva" data-troca="cozinha"><source media="(max-aspect-ratio:9/10)" srcset="img/sem3d-cozinha-nogueira-m.webp" width="960" height="1200"><img src="img/sem3d-cozinha-nogueira.webp" alt="Cozinha planejada em 3D com as portas abertas" width="1920" height="1080" loading="lazy"></picture>
       <h2>Num site de marcenaria, o cliente troca a cor na hora</h2>
       <fieldset class="tons"><legend class="so-leitor">Cor do armário</legend><label><input type="radio" name="madeira" value="nogueira" checked><i style="--c:#7d4327"></i>Nogueira</label><label><input type="radio" name="madeira" value="carvalho"><i style="--c:#e3b77e"></i>Carvalho</label><label><input type="radio" name="madeira" value="verde"><i style="--c:#2f7059"></i>Verde</label><label><input type="radio" name="madeira" value="branco"><i style="--c:#f1e9dc"></i>Branco</label></fieldset>
       <p class="balao" data-msg="madeira"></p>
     </section>
     <section class="fala" data-cena="1" data-de="0" data-ate="1">
-      <img class="reserva" src="img/festas.webp" alt="Bolo de três andares em 3D" width="1000" height="1000" loading="lazy">
+      <picture class="reserva" data-troca="festa"><source media="(max-aspect-ratio:9/10)" srcset="img/sem3d-festa-60-m.webp" width="960" height="1200"><img src="img/sem3d-festa-60.webp" alt="Bolo de festa em 3D com balões e presentes" width="1920" height="1080" loading="lazy"></picture>
       <h2>Num site de festas, o bolo cresce com os convidados</h2>
       <label class="faixa"><span>Convidados <output id="v-gente">60</output></span><input type="range" id="gente" min="10" max="120" step="5" value="60"></label>
       <p class="balao" data-msg="festa"></p>
@@ -65,7 +65,7 @@
       <div class="fone"><div class="visor"><div class="cab"><strong>Peça aqui</strong>Mesa 7</div><div id="menu"></div><div class="status"><span id="status" aria-live="polite">Toque em um prato</span><i id="barra"></i></div></div></div>
     </div></div>
     <section class="fala" data-cena="3" data-de="0" data-ate="1">
-      <img class="reserva" src="img/painel.webp" alt="Painel de vendas da Platô" width="1500" height="930" loading="lazy">
+      <picture class="reserva"><source media="(max-aspect-ratio:9/10)" srcset="img/sem3d-plato-m.webp" width="960" height="1200"><img src="img/sem3d-plato.webp" alt="Painel de vendas, financeiro e cardápio da Platô" width="1920" height="1080" loading="lazy"></picture>
       <h2>Esta é a Platô, meu sistema para restaurantes</h2><p>Cardápio digital, salão, cozinha, delivery e pagamentos no mesmo lugar. Criei a plataforma e ela está no ar.</p><a class="botao" href="https://www.platoapp.com.br/" target="_blank" rel="noopener">Conhecer a Platô</a>
     </section>
   </div>
@@ -106,6 +106,6 @@
 </section>
 </main>
 <footer><p>Jhonatan Zampieri. <span class="fone-n">+55 (19) 99489-3504</span></p><p><a href="https://github.com/zampierijhonatan">GitHub</a><a href="https://www.linkedin.com/in/jhonatan-zampieri-b2779726b/">LinkedIn</a></p><p class="nota">Os exemplos de marcenaria, festas e pedidos são demonstrações, sem relação com empresas reais. As telas da Platô usam dados demonstrativos. As fotos de comida do exemplo de pedido são ilustrações geradas por IA.</p></footer>
-<script type="module" src="app.js?v=9" onerror="document.getElementById('filme').classList.remove('viva')"></script>
+<script type="module" src="app.js?v=10" onerror="document.getElementById('filme').classList.remove('viva')"></script>
 </body>
 </html>
