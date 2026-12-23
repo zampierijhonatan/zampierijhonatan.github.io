@@ -118,3 +118,16 @@ footer{padding-block:1.4rem 1.8rem;display:flex;flex-wrap:wrap;gap:.3rem 2.2rem;
 @media(max-aspect-ratio:9/10) and (max-height:719px){.fala h2{font-size:1.62rem}.tons{margin-top:.7rem}.tons i{width:2.5rem;height:2.5rem}.faixa,.balao{margin-top:.6rem}.balao{padding:.6rem .9rem;font-size:1rem}.mundo{top:41%}}
 @media(max-height:480px) and (min-aspect-ratio:9/10){h1,.fala h2{font-size:1.9rem}.fala p:not(.balao){margin-top:.6rem;font-size:1rem}.fala .botao,.tons,.faixa,.balao{margin-top:.7rem}.viva .fala{top:4.2rem;bottom:.6rem}.mundo{top:55%}.fone{height:556px;top:-262px}.status{min-height:0;padding-block:10px}.coz{height:530px}.caixa{top:110px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* Um cursor para cada parte (desenhados por cursores.cjs). Botões e links continuam com a mão. */
+@media(hover:hover) and (pointer:fine){#tela[data-cena="0"],.fala[data-cena="0"]{cursor:url(cursores/martelo.png) 7 14,auto;cursor:image-set(url(cursores/martelo.png) 1x,url(cursores/martelo-2x.png) 2x) 7 14,auto}
+.tons,.tons label,.tons input{cursor:url(cursores/pincel.png) 7 7,auto;cursor:image-set(url(cursores/pincel.png) 1x,url(cursores/pincel-2x.png) 2x) 7 7,auto}
+#tela[data-cena="1"],.fala[data-cena="1"]{cursor:url(cursores/alfinete.png) 7 7,auto;cursor:image-set(url(cursores/alfinete.png) 1x,url(cursores/alfinete-2x.png) 2x) 7 7,auto}
+#tela[data-cena="2"],.fala[data-cena="2"],.palco{cursor:url(cursores/garfo.png) 8 8,auto;cursor:image-set(url(cursores/garfo.png) 1x,url(cursores/garfo-2x.png) 2x) 8 8,auto}
+#tela[data-cena="3"],.fala[data-cena="3"]{cursor:url(cursores/cloche.png) 20 6,auto;cursor:image-set(url(cursores/cloche.png) 1x,url(cursores/cloche-2x.png) 2x) 20 6,auto}
+.outros{cursor:url(cursores/halter.png) 20 20,auto;cursor:image-set(url(cursores/halter.png) 1x,url(cursores/halter-2x.png) 2x) 20 20,auto}
+.guarita{cursor:url(cursores/chave.png) 8 8,auto;cursor:image-set(url(cursores/chave.png) 1x,url(cursores/chave-2x.png) 2x) 8 8,auto}
+.como{cursor:url(cursores/lapis.png) 7 7,auto;cursor:image-set(url(cursores/lapis.png) 1x,url(cursores/lapis-2x.png) 2x) 7 7,auto}
+.final{cursor:url(cursores/aviao.png) 3 4,auto;cursor:image-set(url(cursores/aviao.png) 1x,url(cursores/aviao-2x.png) 2x) 3 4,auto}
+a,.quero label{cursor:pointer}.trocando,.trocando *{cursor:none!important}}
+.troca{position:fixed;left:0;top:0;width:0;height:0;z-index:99;pointer-events:none;visibility:hidden}.troca.viva{visibility:visible}.troca img{position:absolute;max-width:none;width:40px;height:40px;opacity:0}.troca i{position:absolute;left:-34px;top:-34px;width:68px;height:68px;border:4px solid;border-radius:50%;opacity:0}
