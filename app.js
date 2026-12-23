@@ -73,7 +73,7 @@ filme.addEventListener('focusin', e => {
 });
 async function ligar() {
   try {
-    const m = await import('./cenas.js?v=4'), alvo = $(location.hash || '#x'); filme.classList.add('viva'); escala(); addEventListener('resize', escala); aoQuadro(posicao());
+    const m = await import('./cenas.js?v=5'), alvo = $(location.hash || '#x'); filme.classList.add('viva'); escala(); addEventListener('resize', escala); aoQuadro(posicao());
     if (alvo) alvo.scrollIntoView({ behavior: 'instant' });
     cena3d = await m.filme($('#tela'), { calmo, posicao, aoQuadro }); atualizar();
   } catch (e) { filme.classList.remove('viva'); falas.forEach(({ e }) => e.removeAttribute('style')); console.info('3D indisponível, usando imagens'); }
