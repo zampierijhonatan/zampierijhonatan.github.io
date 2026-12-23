@@ -27,6 +27,8 @@ h1,.fala h2{font-size:clamp(2.5rem,min(5.4vw,11.5vh),7rem)}.fala h2{font-size:cl
 .viva .quadro{position:sticky;top:0;height:100vh;height:100svh;overflow:clip}
 .viva #tela{display:block;position:absolute;inset:0;width:100%;height:100%}.viva .topo{position:absolute;inset:0 0 auto;z-index:4}
 .viva .reserva{display:none}
+/* Enquanto o 3D carrega: a cor da cena e o primeiro texto já no lugar. */
+.viva .quadro{background:radial-gradient(circle at 68% 42%,#ffffff21,#0000 62%),rgb(var(--base,9 38 36))}.viva #tela{opacity:0;transition:opacity .9s}.viva #tela[data-pronta="1"]{opacity:1}.viva .fala{opacity:0}.viva .fala[data-de="0"][data-cena="0"]{opacity:1}
 .viva .quadro::after{content:"";position:absolute;inset:0 0 auto;height:7.5rem;z-index:3;pointer-events:none;background:linear-gradient(#000000b8,#0000)}
 .viva .fala{position:absolute;z-index:3;left:0;top:5.5rem;bottom:2rem;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 0 0 var(--borda);width:42vw;max-width:none;will-change:transform,opacity}
 .tons{display:flex;gap:1.2rem;margin-top:1.6rem}.tons label{position:relative;display:grid;justify-items:center;gap:.45rem;cursor:pointer;font-weight:600;min-width:3.5rem}

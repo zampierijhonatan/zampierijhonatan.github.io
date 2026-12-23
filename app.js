@@ -74,11 +74,13 @@ filme.addEventListener('focusin', e => {
   if (!filme.classList.contains('viva') || !e.target.matches(':focus-visible')) return; const f = e.target.closest('.fala'), i = f ? +f.dataset.cena : e.target.closest('.palco') ? 2 : -1; if (i < 0 || (f ? +getComputedStyle(f).opacity > .5 : cena === 2)) return;
   scrollTo({ top: filme.offsetTop + (INI[i] + DUR[i] * (f ? (+f.dataset.de + +f.dataset.ate) / 2 : .5)) * quadro.offsetHeight, behavior: 'instant' });
 });
+const vivo = () => filme.classList.contains('viva'), quieto = () => { if (vivo() && !cena3d) aoQuadro(posicao()); };
+if (vivo()) { escala(); addEventListener('resize', escala); addEventListener('scroll', quieto, { passive: true }); quieto(); }
 async function ligar() {
+  if (!vivo()) return;
   try {
-    const m = await import('./cenas.js?v=8'), alvo = $(location.hash || '#x'); filme.classList.add('viva'); escala(); addEventListener('resize', escala); aoQuadro(posicao());
-    if (alvo) alvo.scrollIntoView({ behavior: 'instant' });
+    const m = await import('./cenas.js?v=9');
     cena3d = await m.filme($('#tela'), { calmo, posicao, aoQuadro }); atualizar();
   } catch (e) { filme.classList.remove('viva'); falas.forEach(({ e }) => e.removeAttribute('style')); console.info('3D indisponível, usando imagens'); }
 }
-document.readyState === 'complete' ? ligar() : addEventListener('load', ligar);
+ligar();
