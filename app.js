@@ -64,6 +64,7 @@ function aoQuadro(s, dt = .016) {
   const luz = (i ? suave(0, .26, d) : 1) * (i < 3 ? 1 - suave(D - .26, D, d) : 1), j = d > D / 2 ? i : i - 1;
   if (Math.abs(s - antesS) > .0005) { const r = s > antesS ? 1 : 0; rumo = luz > .98 ? r : rumo + (r - rumo) * Math.min(1, dt * 7); } antesS = s;
   const cor = mistura(VEU[Math.max(0, j)], VEU[Math.min(3, j + 1)], rumo); veu.style.opacity = 1 - luz; if (luz < 1) veu.style.background = `rgb(${cor})`;
+  quadro.style.setProperty('--limpo', i ? 0 : (1 - suave(.1, .4, d)).toFixed(3)); // no celular, o código da abertura aparece sem véu
   quadro.style.setProperty('--fim', i === 3 ? luz : 0); // o azul da Platô termina na mesma cor em que o Apotraining começa
   quadro.style.setProperty('--base', mistura(cor, BASE[i], luz).join(' '));
   falas.forEach(({ e, c, de, ate }) => {
@@ -84,6 +85,15 @@ filme.addEventListener('focusin', e => {
   if (!filme.classList.contains('viva') || !e.target.matches(':focus-visible')) return; const f = e.target.closest('.fala'), i = f ? +f.dataset.cena : e.target.closest('.palco') ? 2 : -1; if (i < 0 || (f ? +getComputedStyle(f).opacity > .5 : cena === 2)) return;
   scrollTo({ top: filme.offsetTop + (INI[i] + DUR[i] * (f ? (+f.dataset.de + +f.dataset.ate) / 2 : .5)) * quadro.offsetHeight, behavior: 'instant' });
 });
+// Links da própria página: destino longe troca a tela inteira de uma vez, em vez de rolar por todas as cenas do caminho.
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return; const alvo = document.getElementById(a.hash.slice(1)); if (!alvo) return; e.preventDefault();
+  const topo = a.hash === '#conteudo', anda = topo ? -scrollY : alvo.getBoundingClientRect().top, longe = Math.abs(anda) > innerHeight * 1.2, url = topo ? location.pathname + location.search : a.hash;
+  const ir = modo => { scrollBy({ top: anda, behavior: modo }); if (modo === 'instant') cena3d?.saltar(); if (!alvo.hasAttribute('tabindex')) alvo.tabIndex = -1; alvo.focus({ preventScroll: true }); };
+  if ((topo ? location.hash : location.hash !== a.hash)) history.pushState(null, '', url);
+  if (Math.abs(anda) < 2) return; if (!longe && !calmo) return ir('smooth'); if (calmo || !document.startViewTransition) return ir('instant');
+  document.documentElement.classList.toggle('sobe', anda < 0); document.startViewTransition(() => ir('instant'));
+});
 const quieto = () => { if (vivo() && !cena3d) aoQuadro(posicao()); };
 const simples = () => { filme.classList.add('simples'); atualizar(); escala(); };
 addEventListener('resize', escala); if (!vivo()) simples();
@@ -91,8 +101,8 @@ if (vivo()) { escala(); addEventListener('scroll', quieto, { passive: true }); q
 async function ligar() {
   if (!vivo()) return;
   try {
-    const m = await import('./cenas.js?v=14');
-    cena3d = await m.filme($('#tela'), { calmo, posicao, aoQuadro }); atualizar();
+    const m = await import('./cenas.js?v=15');
+    cena3d = await m.filme($('#tela'), { calmo, posicao, aoQuadro, aoProgramar: cor => { $(`[value=${cor}]`).checked = true; atualizar(); } }); atualizar();
   } catch (e) { filme.classList.remove('viva'); falas.forEach(({ e }) => e.removeAttribute('style')); palco.removeAttribute('style'); simples(); console.info('3D indisponível, usando imagens'); }
 }
 ligar();
