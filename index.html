@@ -138,7 +138,85 @@
   </div>
 </section>
 </main>
-<footer><p><a href="#conteudo">Jhonatan Zampieri</a></p><p><a data-zap href="https://wa.me/5519994893504">WhatsApp</a><a href="https://github.com/zampierijhonatan">GitHub</a><a href="https://www.linkedin.com/in/jhonatan-zampieri-b2779726b/">LinkedIn</a></p><p class="nota">Os exemplos usam dados inventados e as fotos de comida foram geradas por IA.</p></footer>
+<footer><p><a href="#conteudo">Jhonatan Zampieri</a></p><p><a data-zap href="https://wa.me/5519994893504">WhatsApp</a><a href="https://github.com/zampierijhonatan">GitHub</a><a href="https://www.linkedin.com/in/jhonatan-zampieri-b2779726b/">LinkedIn</a></p><p class="nota">Os exemplos usam dados inventados e as fotos de comida foram geradas por IA.</p><button id="privacidade" type="button">Cookies</button></footer>
+<style>
+#privacidade{background:none;border:0;text-decoration:underline;padding:.4rem;font:inherit}
+#metricas{position:fixed;inset:auto 12px 12px auto;z-index:9999;background:#24130e;color:#fff3e4;border:1px solid #986644;border-radius:16px;padding:16px;width:min(370px,calc(100% - 24px));max-height:85vh;overflow:auto;font:15px/1.4 Mona,sans-serif;box-sizing:border-box}
+#metricas div{display:flex;gap:10px;margin-top:12px}
+#metricas button{flex:1;color:#291508;background:#ffb066;border:0;border-radius:8px;padding:9px;font-weight:700}
+</style>
+<aside id="metricas" hidden aria-label="Preferências de cookies">
+  <p>Posso usar cookies do Google Analytics para medir visitas, serviços de interesse e cliques no WhatsApp? Você pode mudar sua escolha no rodapé.</p>
+  <div><button type="button" value="no">Recusar</button><button type="button" value="yes">Aceitar</button></div>
+</aside>
+<script>
+(() => {
+  const id = 'G-P0FQW0XW9T', key = 'jz-medicao-v1';
+  const panel = document.querySelector('#metricas');
+  const settings = document.querySelector('#privacidade');
+  const production = location.hostname === 'jhonatanzampieri.com.br';
+  let choice, active = false, loaded = false;
+  try { choice = localStorage.getItem(key); } catch {}
+  const services = {'um site':'site','um sistema':'sistema','um aplicativo':'aplicativo'};
+  const service = () => services[document.querySelector('[name="quero"]:checked')?.value] || 'indefinido';
+  function tag(){ window.dataLayer.push(arguments); }
+  function enable(){
+    if (!production || active) return;
+    active = true;
+    window['ga-disable-' + id] = false;
+    if (loaded) return;
+    loaded = true;
+    window.dataLayer = window.dataLayer || [];
+    tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    tag('js',new Date());
+    tag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false});
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.append(script);
+  }
+  if (choice === 'yes') enable();
+  panel.hidden = !!choice || !production;
+  settings.addEventListener('click', () => {
+    panel.hidden = false;
+    panel.querySelector('button').focus();
+  });
+  panel.addEventListener('click', e => {
+    if (!e.target.matches('button')) return;
+    panel.hidden = true;
+    choice = e.target.value;
+    try { localStorage.setItem(key,choice); } catch {}
+    if (choice === 'yes') enable();
+    else {
+      active = false;
+      window['ga-disable-' + id] = true;
+      for (const cookie of ['_ga','_ga_' + id.slice(2)]) {
+        document.cookie = cookie + '=; Max-Age=0; Path=/; Domain=' + location.hostname;
+        document.cookie = cookie + '=; Max-Age=0; Path=/';
+      }
+    }
+  });
+  document.addEventListener('change', e => {
+    if (active && e.target.matches('input[name="quero"]'))
+      tag('event','select_content',{content_type:'servico',content_id:service(),servico:service()});
+  });
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[data-zap],a#zap-final');
+    if (!active || !link || e.defaultPrevented || !e.isTrusted) return;
+    const form = link.id === 'zap-final';
+    const params = {servico:form ? service() : 'nao_informado',
+      posicao:form ? 'formulario' : link.closest('footer') ? 'rodape' : 'topo'};
+    if (link.target !== '_blank' && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.cancelable) {
+      e.preventDefault();
+      let sent = false;
+      const go = () => { if (!sent) { sent = true; location.assign(link.href); } };
+      params.event_callback = go;
+      setTimeout(go,450);
+    }
+    tag('event','whatsapp_click',params);
+  });
+})();
+</script>
 <script type="module" src="demos.js?v=7"></script>
 <script type="module" src="app.js?v=16" onerror="document.getElementById('filme').classList.remove('viva')"></script>
 </body>
