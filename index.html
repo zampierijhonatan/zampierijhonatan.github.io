@@ -18,7 +18,8 @@
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="preload" href="fontes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=19">
+<link rel="stylesheet" href="estilo.css?v=20">
+<link rel="stylesheet" href="atelie.css?v=1">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Person","@id":"https://jhonatanzampieri.com.br/#jhonatan","name":"Jhonatan Zampieri","jobTitle":"Desenvolvedor de sites e sistemas","url":"https://jhonatanzampieri.com.br/","sameAs":["https://github.com/zampierijhonatan","https://www.linkedin.com/in/jhonatan-zampieri-b2779726b/"]},
@@ -38,7 +39,7 @@
       if (g) g.getExtension('WEBGL_lose_context')?.loseContext();
     } catch {}
   </script>
-  <span class="marco" id="marcenaria" style="--em:1.35"></span><span class="marco" id="festas" style="--em:2.75"></span><span class="marco" id="pedido" style="--em:4.15"></span><span class="marco" id="plato" style="--em:5.45"></span>
+  <span class="marco" id="marcenaria" style="--em:1.35"></span><span class="marco" id="pedido" style="--em:2.8"></span><span class="marco" id="plato" style="--em:4.1"></span>
   <div class="quadro">
     <canvas id="tela" aria-hidden="true"></canvas><div class="veu" id="veu"></div>
     <header class="topo">
@@ -53,12 +54,6 @@
       <fieldset class="tons"><legend class="so-leitor">Cor do armário</legend><label><input type="radio" name="madeira" value="nogueira" checked><i style="--c:#7d4327"></i>Nogueira</label><label><input type="radio" name="madeira" value="carvalho"><i style="--c:#e3b77e"></i>Carvalho</label><label><input type="radio" name="madeira" value="verde"><i style="--c:#2f7059"></i>Verde</label><label><input type="radio" name="madeira" value="branco"><i style="--c:#f1e9dc"></i>Branco</label></fieldset>
       <p class="balao" data-msg="madeira"></p>
     </section>
-    <section class="fala" data-cena="1" data-de="0" data-ate="1">
-      <picture class="reserva" data-troca="festa"><source media="(max-aspect-ratio:9/10)" srcset="img/sem3d-festa-60-m.webp" width="960" height="1200"><img src="img/sem3d-festa-60.webp" alt="Bolo de festa em 3D com balões e presentes" width="1920" height="1080" loading="lazy"></picture>
-      <h2>Num site de festas, o bolo cresce com os convidados</h2>
-      <label class="faixa"><span>Convidados <output id="v-gente">60</output></span><input type="range" id="gente" min="10" max="120" step="5" value="60"></label>
-      <p class="balao" data-msg="festa"></p>
-    </section>
     <section class="fala" data-cena="2" data-de="0" data-ate="1"><h2>Faça um pedido e olhe a cozinha</h2><p>Isto não é um vídeo. Toque em um prato: a comanda chega na cozinha e o caixa soma a venda.</p></section>
     <div class="palco" id="palco"><div class="mundo" id="mundo">
       <div class="coz"><div class="coz-topo"><strong>Cozinha</strong><span id="n"></span></div><div class="fila" id="fila"></div></div>
@@ -71,6 +66,28 @@
     </section>
   </div>
 </div>
+
+<section class="crie" id="crie">
+  <div class="crie-topo">
+    <h2>Me diga qual é o seu negócio e veja o site aparecer</h2>
+    <form id="crie-form">
+      <label class="crie-nome"><span>Ele se chama</span><input id="crie-nome" type="text" maxlength="32" autocomplete="off" placeholder="Café da Praça"></label>
+      <div class="opcoes" role="radiogroup" aria-label="Tipo de negócio"><label><input type="radio" name="ramo" value="cafe" checked><span>Cafeteria</span></label><label><input type="radio" name="ramo" value="barbearia"><span>Barbearia</span></label><label><input type="radio" name="ramo" value="flores"><span>Floricultura</span></label><label><input type="radio" name="ramo" value="pet"><span>Pet shop</span></label><label><input type="radio" name="ramo" value="advocacia"><span>Advocacia</span></label></div>
+      <div class="opcoes" role="radiogroup" aria-label="Jeito do site"><label><input type="radio" name="jeito" value="ousado" checked><span>Ousado</span></label><label><input type="radio" name="jeito" value="elegante"><span>Elegante</span></label><label><input type="radio" name="jeito" value="divertido"><span>Divertido</span></label><label><input type="radio" name="jeito" value="direto"><span>Direto ao ponto</span></label><button class="surpresa" id="crie-surpresa" type="button">Me surpreenda</button></div>
+    </form>
+  </div>
+  <div class="vitrine" id="vitrine" role="img" aria-label="Exemplo de site"></div>
+  <div class="crie-pe"><p>Isto é um exemplo, com textos e preços inventados. O seu eu desenho do zero, com as suas fotos e do seu jeito.</p><a class="botao" id="crie-zap" data-zap href="https://wa.me/5519994893504">Quero um site para o meu negócio</a></div>
+</section>
+
+<section class="servicos" id="servicos">
+  <h2>O que eu posso criar para você</h2>
+  <ul>
+    <li class="s-site"><a href="criacao-de-sites/"><h3>Sites</h3><p>Para apresentar sua empresa, mostrar produtos e receber pedidos de orçamento.<b>Ver como faço sites</b></p></a></li>
+    <li class="s-sistema"><a href="sistemas-sob-medida/"><h3>Sistemas</h3><p>Para trocar planilhas e tarefas repetidas por telas que sua equipe usa todo dia.<b>Ver como faço sistemas</b></p></a></li>
+    <li class="s-app"><a href="desenvolvimento-de-aplicativos/"><h3>Aplicativos</h3><p>Para seus clientes, sua equipe ou uma ideia nova, começando pela primeira versão.<b>Ver como faço aplicativos</b></p></a></li>
+  </ul>
+</section>
 
 <section class="outros" id="outros">
   <div class="app">
@@ -97,15 +114,6 @@
     <div class="conversa" id="conversa" role="log"><p class="porteiro">Tem um entregador na portaria. Para qual casa ele vai?</p></div>
     <div class="autoriza" id="autoriza" hidden><button value="sim">Autorizar</button><button value="nao">Recusar</button></div>
   </div>
-</section>
-
-<section class="servicos" id="servicos">
-  <h2>O que eu posso criar para você</h2>
-  <ul>
-    <li class="s-site"><a href="criacao-de-sites/"><h3>Sites</h3><p>Para apresentar sua empresa, mostrar produtos e receber pedidos de orçamento.</p><span class="ir">Ver como faço sites →</span><img src="img/sem3d-cozinha-nogueira-m.webp" alt="" width="960" height="1200" loading="lazy"></a></li>
-    <li class="s-sistema"><a href="sistemas-sob-medida/"><h3>Sistemas</h3><p>Para trocar planilhas e tarefas repetidas por telas que sua equipe usa todo dia.</p><span class="ir">Ver como faço sistemas →</span><img src="img/sem3d-plato-m.webp" alt="" width="960" height="1200" loading="lazy"></a></li>
-    <li class="s-app"><a href="desenvolvimento-de-aplicativos/"><h3>Aplicativos</h3><p>Para seus clientes, sua equipe ou uma ideia nova, começando pela primeira versão.</p><span class="ir">Ver como faço aplicativos →</span><img src="img/treino.webp" alt="" width="780" height="1688" loading="lazy"></a></li>
-  </ul>
 </section>
 
 <section class="como" id="como">
@@ -226,7 +234,7 @@ html:has(#metricas:not([hidden])) footer{padding-bottom:4.6rem}
     if (!active || !link || e.defaultPrevented || !e.isTrusted) return;
     const form = link.id === 'zap-final';
     const params = {servico:form ? service() : 'nao_informado',
-      posicao:form ? 'formulario' : link.closest('footer') ? 'rodape' : 'topo'};
+      posicao:form ? 'formulario' : link.id === 'crie-zap' ? 'atelie' : link.closest('footer') ? 'rodape' : 'topo'};
     if (link.target !== '_blank' && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.cancelable) {
       e.preventDefault();
       let sent = false;
@@ -239,6 +247,7 @@ html:has(#metricas:not([hidden])) footer{padding-bottom:4.6rem}
 })();
 </script>
 <script type="module" src="demos.js?v=9"></script>
-<script type="module" src="app.js?v=18" onerror="document.getElementById('filme').classList.remove('viva')"></script>
+<script type="module" src="app.js?v=19" onerror="document.getElementById('filme').classList.remove('viva')"></script>
+<script type="module" src="atelie.js?v=1"></script>
 </body>
 </html>

@@ -1,0 +1,87 @@
+@font-face{font-family:Bodoni;src:url(fontes/bodoni-moda400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fraunces;src:url(fontes/fraunces700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Grotesk;src:url(fontes/space-grotesk700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+/* Ateliê: o visitante descreve o negócio e o site se redesenha na hora. */
+.crie{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;background:rgb(9 24 84)}
+.crie-topo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1.6rem clamp(2rem,5vw,6rem);align-items:end;padding:3.2rem var(--borda) 1.8rem}
+.crie h2{font-size:clamp(2.6rem,min(4.6vw,9vh),6.2rem)}
+.crie form{display:grid;gap:.9rem}
+.crie-nome{display:flex;align-items:baseline;gap:.8rem;font-size:1.13rem}
+.crie-nome input{flex:1;min-width:0;padding:.1rem 0 .3rem;border:0;border-bottom:2px solid var(--luz);border-radius:0;background:none;color:var(--luz);font:760 1.7rem/1.2 Mona,sans-serif;font-stretch:85%}
+.crie-nome input:focus{outline:0;border-color:var(--brasa)}
+.opcoes{display:flex;flex-wrap:wrap;gap:.45rem}
+.opcoes label{position:relative;cursor:pointer}.opcoes input{position:absolute;opacity:0;inset:0}
+.opcoes span,.surpresa{display:flex;align-items:center;min-height:44px;padding:0 1rem;border-radius:2rem;background:#ffffff1c;font-weight:620;white-space:nowrap}
+.opcoes :checked+span{background:var(--luz);color:#0b1a55}.opcoes :focus-visible+span{outline:3px solid var(--brasa);outline-offset:2px}
+@media(hover:hover){.opcoes span:hover{background:#ffffff38}.opcoes :checked+span:hover{background:var(--luz)}}
+.surpresa{border:0;background:var(--brasa);color:#2a1005;font-weight:720}
+.vitrine{position:relative;height:72vh;height:72svh;min-height:26rem;container-type:size;overflow:hidden;background:#ff6b4a}
+.crie-pe{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;padding:1.4rem var(--borda)}
+.crie-pe p{max-width:44em}.crie-pe .botao{max-width:100%;text-align:center;line-height:1.25;overflow-wrap:anywhere}
+
+/* O site de exemplo. --f escuro, --v vivo, --p claro: cada ramo traz os três; cada jeito decide o que faz com eles. */
+.s{position:absolute;inset:0;overflow:hidden;isolation:isolate;font-size:clamp(13px,1.5cqw,24px);line-height:1.4;user-select:none}
+.s svg{display:block;overflow:visible}.s p,.s ul{margin:0;padding:0;list-style:none}
+.s .bt{display:inline-flex;align-items:center;min-height:2.9em;padding:0 1.4em;font-weight:700;white-space:nowrap}
+.s .mn{display:flex;gap:1.6em;white-space:nowrap}
+
+/* Ousado: o nome ocupa a tela inteira. */
+.ousado{background:var(--v);color:var(--f);font-family:Mona}
+.ousado .nm{position:absolute;left:3cqw;right:3cqw;top:1.5cqh;font-weight:900;font-stretch:75%;text-transform:uppercase;letter-spacing:-.03em}
+.ousado .nm b{display:block;width:max-content;line-height:.86;padding-top:.1em;font-weight:900}
+.ousado .des{position:absolute;right:1cqw;bottom:-9cqh;width:min(46cqw,76cqh);transform:rotate(-9deg)}
+.ousado .tx{position:absolute;z-index:1;left:3cqw;bottom:calc(4em + 3cqh);width:min(46cqw,24em);font-size:1.45em;font-weight:760;line-height:1.12}
+.ousado .bt{background:var(--f);color:var(--p);margin-top:1em;font-size:.72em}
+.ousado .fx{position:absolute;left:-2cqw;bottom:0;width:104cqw;display:flex;gap:2em;padding:.65em 0;background:var(--f);color:var(--v);font-weight:800;font-stretch:80%;white-space:nowrap}
+.ousado .fx span{flex:none;animation:passa 16s linear infinite}@keyframes passa{to{transform:translateX(calc(-100% - 2em))}}
+
+/* Elegante: centro, ar e traço fino. */
+.elegante{background:var(--f);color:var(--p);font-family:Bodoni,serif;text-align:center;display:grid;place-items:center}
+.elegante::before{content:"";position:absolute;inset:1.4em;border:1px solid;opacity:.45}
+.elegante .des{position:absolute;top:50%;left:50%;width:min(80cqh,84cqw);transform:translate(-50%,-48%);opacity:.75;-webkit-mask-image:linear-gradient(#000 45%,#0000 66%);mask-image:linear-gradient(#000 45%,#0000 66%)}
+.elegante svg *{fill:var(--f);stroke:var(--v);stroke-width:1.6}
+.elegante .mn{position:absolute;top:2.6em;left:0;right:0;justify-content:center;gap:2.6em;font-size:1.05em}
+.elegante .nm{position:relative;max-width:84cqw;margin-inline:auto;font-size:var(--t);line-height:1;text-wrap:balance;letter-spacing:-.02em}
+.elegante .ct{position:relative;padding:3em 0 2em;background:radial-gradient(closest-side,var(--f) 62%,#0000)}.elegante .tx{margin:1em auto 0;max-width:min(24em,72cqw);font-size:1.25em;text-wrap:balance}
+.elegante .bt{margin-top:1.3em;border:1px solid;font-weight:400;font-size:1.1em}
+
+/* Divertido: letras soltas e adesivos. */
+.divertido{background:var(--p);color:var(--f);font-family:Fraunces,serif;font-weight:700;display:grid;place-items:center;text-align:center}
+.divertido .bl{position:absolute;left:50%;bottom:-62cqw;width:130cqw;height:90cqw;border-radius:50%;background:var(--v);transform:translateX(-50%)}
+.divertido .ad{position:absolute;width:min(27cqw,46cqh)}.divertido .ad:nth-of-type(2){left:3cqw;top:8cqh;transform:rotate(-14deg)}.divertido .ad:nth-of-type(3){right:3cqw;bottom:5cqh;width:min(32cqw,58cqh);transform:rotate(10deg)}.divertido .ad:nth-of-type(4){right:7cqw;top:5cqh;width:min(15cqw,25cqh);transform:rotate(18deg)}.divertido .ad:nth-of-type(5){left:8cqw;bottom:7cqh;width:min(17cqw,28cqh);transform:rotate(12deg)}
+.divertido .ct{position:relative;z-index:1}
+.divertido .nm{max-width:60cqw;margin-inline:auto;font-size:var(--t);line-height:.98}
+.divertido .nm span{display:inline-block;white-space:nowrap}.divertido .nm i{display:inline-block;font-style:normal;transform:rotate(var(--r)) translateY(var(--y))}
+.divertido .tx{margin:.9em auto 0;max-width:20em;font-size:1.25em;line-height:1.25}
+.divertido .bt{margin-top:1.2em;border-radius:3em;background:var(--f);color:var(--p);font-size:1.1em;box-shadow:.25em .3em 0 var(--v),.25em .3em 0 2px var(--f)}
+
+/* Direto: grade, preço e agenda à vista. */
+.direto{background:#fff;color:var(--f);font-family:Mona,sans-serif;display:grid;grid-template-columns:1.1fr .9fr}
+.direto .ld{display:flex;flex-direction:column;justify-content:space-between;gap:1em;padding:1.8em 3cqw}
+.direto .cb{display:flex;justify-content:space-between;gap:2em;font-weight:600}
+.direto .nm{font:700 var(--t)/.98 Grotesk,sans-serif;letter-spacing:-.045em;text-wrap:balance}
+.direto .tx{margin-top:.8em;max-width:26em;font-size:1.15em}
+.direto li{display:flex;justify-content:space-between;padding:.6em 0;border-top:1px solid;font-weight:600}
+.direto .pn{position:relative;background:var(--v)}.direto .des{position:absolute;inset:6% 8% 5.4em}.direto .des svg{position:absolute;inset:0;width:100%;height:100%}
+.direto .bt{position:absolute;left:0;right:0;bottom:0;min-height:3.6em;justify-content:space-between;background:var(--f);color:#fff;font-size:1.1em}
+@container (max-aspect-ratio:1/1){
+.s{font-size:15px}
+.ousado .des{width:min(74cqw,46cqh);right:-7cqw;bottom:2cqh}.ousado .tx{bottom:auto;top:var(--fim,40cqh);width:74cqw;font-size:1.25em}.ousado .bt{margin-top:.8em}
+.elegante .mn{gap:1.5em}.elegante .des{width:106cqw}
+.divertido .nm{max-width:90cqw}.divertido .ct{margin-top:-6cqh}.divertido .bl{height:110cqw;bottom:-72cqw}.divertido .ad:nth-of-type(2){width:27cqw;top:3cqh}.divertido .ad:nth-of-type(3){width:44cqw;bottom:2cqh}.divertido .ad:nth-of-type(4){width:21cqw;top:5cqh}.divertido .ad:nth-of-type(5){width:29cqw}
+.direto{grid-template-columns:1fr;grid-template-rows:auto 1fr}.direto .ld{padding:1.1em 5cqw}.direto .pn{order:0}.direto .des{inset:1em 8% 4.6em}.direto .mn{display:none}.direto li{padding:.42em 0}
+}
+/* Lista de serviços: cada palavra numa letra diferente. */
+.servicos{padding:4.5rem var(--borda) 3rem;background:rgb(9 24 84)}.servicos h2{font-size:clamp(2.2rem,3.4vw,4.4rem)}
+.servicos ul{margin:1.8rem 0 0;padding:0;list-style:none}
+.servicos a{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:.4rem 2rem;margin:0 calc(var(--borda)*-1);padding:1.1rem var(--borda);border-top:1px solid #fff3e440;text-decoration:none;transition:background .25s,color .25s}
+.servicos h3{font-size:clamp(3.4rem,8.4vw,10rem);line-height:1.02;letter-spacing:-.03em}
+.servicos p{max-width:26em;font-size:1.2rem}.servicos p b{display:block;margin-top:.4rem;text-decoration:underline;text-underline-offset:.22em}
+.s-site h3{font-family:Bodoni,serif;font-weight:400}.s-sistema h3{font-family:Grotesk,sans-serif}.s-app h3{font-family:Fraunces,serif}
+@media(hover:hover){.s-site a:hover{background:#ff8fc1;color:#123f2c}.s-sistema a:hover{background:#ffc929;color:#3b1c78}.s-app a:hover{background:#ff6b4a;color:#3b1410}}
+@media(max-width:900px){.crie-topo{grid-template-columns:minmax(0,1fr);padding-top:3rem;gap:1.2rem}.crie h2{font-size:clamp(2.5rem,11.5vw,5rem)}
+.crie-nome{display:block}.crie-nome input{display:block;width:100%}
+.opcoes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--borda)*-1);padding:4px var(--borda)}.opcoes>*{flex:none}
+.vitrine{height:min(140vw,72svh);min-height:30rem}.crie-pe .botao{width:100%}
+.servicos a{grid-template-columns:minmax(0,1fr);padding-block:1.3rem}.servicos h3{font-size:clamp(3.2rem,17vw,8rem)}}
+@media(prefers-reduced-motion:reduce){.ousado .fx span{animation:none}}

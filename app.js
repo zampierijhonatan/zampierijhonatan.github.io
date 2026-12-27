@@ -34,10 +34,10 @@ function trocar(qual, nome) {
 }
 // Escolhas que viram mensagem
 function atualizar() {
-  const m = $('input[name=madeira]:checked').value, g = +$('#gente').value; $('#v-gente').value = g;
-  $('[data-msg=madeira]').textContent = `Oi! Quero um orçamento de cozinha planejada ${{ nogueira: 'em nogueira', carvalho: 'em carvalho', verde: 'na cor verde', branco: 'na cor branca' }[m]}.`; $('[data-msg=festa]').textContent = `Oi! Quero uma festa para ${g} convidados. Vocês têm data?`;
-  if (!vivo()) { trocar('cozinha', 'cozinha-' + m); trocar('festa', 'festa-' + (g < 30 ? 20 : g < 75 ? 60 : 100)); }
-  cena3d?.madeira(m); cena3d?.convidados(g);
+  const m = $('input[name=madeira]:checked').value;
+  $('[data-msg=madeira]').textContent = `Oi! Quero um orçamento de cozinha planejada ${{ nogueira: 'em nogueira', carvalho: 'em carvalho', verde: 'na cor verde', branco: 'na cor branca' }[m]}.`;
+  if (!vivo()) trocar('cozinha', 'cozinha-' + m);
+  cena3d?.madeira(m);
 }
 filme.addEventListener('input', atualizar); atualizar();
 $$('[data-zap]').forEach(a => { a.href = `https://wa.me/${FONE}?text=${encodeURIComponent('Oi, Jhonatan! Vi seu portfólio e quero conversar sobre um projeto.')}`; });
@@ -48,8 +48,8 @@ const final = $('.final'), msgFinal = () => {
 };
 final.addEventListener('input', msgFinal); msgFinal();
 
-// Duração de cada cena, em alturas de tela.
-const DUR = [2.1, 1.35, 1.4, 1.2], INI = DUR.map((_, i) => DUR.slice(0, i).reduce((a, b) => a + b, 0)), FIM = 6.05;
+// Duração de cada cena, em alturas de tela. A cena 1 (festa) saiu do filme: duração zero.
+const DUR = [2.1, 0, 1.4, 1.2], INI = DUR.map((_, i) => DUR.slice(0, i).reduce((a, b) => a + b, 0)), FIM = 4.7;
 const falas = $$('.fala').map(e => ({ e, c: +e.dataset.cena, de: +e.dataset.de, ate: +e.dataset.ate })), palco = $('#palco'), quadro = $('.quadro');
 const BASE = [[9, 38, 36], [48, 14, 45], [50, 19, 11], [9, 24, 84]]; // cor atrás do texto no celular, por cena
 const VEU = [[22, 70, 66], [86, 30, 78], [98, 38, 22], [20, 54, 166]], veu = $('#veu'), mistura = (p, q, k) => p.map((v, n) => Math.round(v + (q[n] - v) * k));
@@ -63,7 +63,7 @@ function aoQuadro(s, dt = .016) {
   // No fim de uma cena entra a cor da próxima; na volta, a cor da anterior.
   const luz = (i ? suave(0, .26, d) : 1) * (i < 3 ? 1 - suave(D - .26, D, d) : 1), j = d > D / 2 ? i : i - 1;
   if (Math.abs(s - antesS) > .0005) { const r = s > antesS ? 1 : 0; rumo = luz > .98 ? r : rumo + (r - rumo) * Math.min(1, dt * 7); } antesS = s;
-  const cor = mistura(VEU[Math.max(0, j)], VEU[Math.min(3, j + 1)], rumo); veu.style.opacity = 1 - luz; if (luz < 1) veu.style.background = `rgb(${cor})`;
+  const cor = j < 2 ? mistura(VEU[0], VEU[2], rumo) : mistura(VEU[j], VEU[Math.min(3, j + 1)], rumo); veu.style.opacity = 1 - luz; if (luz < 1) veu.style.background = `rgb(${cor})`;
   quadro.style.setProperty('--limpo', i ? 0 : (1 - suave(.1, .4, d)).toFixed(3)); // no celular, a cartela da abertura aparece sem véu
   quadro.style.setProperty('--fim', i === 3 ? luz : 0); // o azul da Platô termina na mesma cor em que o Apotraining começa
   quadro.style.setProperty('--base', mistura(cor, BASE[i], luz).join(' '));
@@ -101,7 +101,7 @@ if (vivo()) { escala(); addEventListener('scroll', quieto, { passive: true }); q
 async function ligar() {
   if (!vivo()) return;
   try {
-    const m = await import('./cenas.js?v=17');
+    const m = await import('./cenas.js?v=18');
     cena3d = await m.filme($('#tela'), { calmo, posicao, aoQuadro, aoEscolher: cor => { $(`[value=${cor}]`).checked = true; atualizar(); } }); atualizar();
   } catch (e) { filme.classList.remove('viva'); falas.forEach(({ e }) => e.removeAttribute('style')); palco.removeAttribute('style'); simples(); console.info('3D indisponível, usando imagens'); }
 }
