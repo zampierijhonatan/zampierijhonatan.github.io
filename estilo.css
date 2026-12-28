@@ -140,3 +140,18 @@ html{--sai:-28%;--entra:100%}html.sobe{--sai:28%;--entra:-100%}
 .como{padding-block:min(5rem,9vh) min(4.5rem,8vh)}.como ol{margin-top:min(2.4rem,4.5vh)}.cena-passo{height:min(27vw,48vh)}
 }
 @media(min-width:901px) and (max-height:720px){.guarita{row-gap:.8rem}.guarita h2{font-size:clamp(2rem,min(3.9vw,6.9vh),5.4rem)}.guarita-texto p{margin-top:.6rem}.guarita-texto .saiba{margin-top:.1rem}}
+/* Menu do celular: some no computador, onde os links já aparecem no topo. */
+.menu{display:none;position:relative}
+.menu summary{display:grid;place-items:center;width:44px;height:44px;margin-right:-.6rem;cursor:pointer;list-style:none;border-radius:10px}
+.menu summary::-webkit-details-marker{display:none}
+.menu svg{width:1.8rem;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.menu[open] path{d:path("M6 6 18 18M6 18 18 6")}
+.topo .menu nav{position:absolute;right:0;top:calc(100% + .5rem);display:grid;gap:0;width:max-content;min-width:12.5rem;padding:.5rem;border-radius:16px;background:#fff6ee;color:#2a1005;box-shadow:0 1.2rem 3rem #0007}
+.topo .menu nav a{padding:.75rem 1rem;border-radius:10px;font-weight:650}
+.topo .menu nav a:hover{background:#f6e3d2;text-decoration:none}.menu nav :focus-visible{outline-color:#2a1005}
+@media(max-width:900px){.menu{display:block}.topo{gap:.6rem}}
+@media(max-width:430px){.topo .marca{font-size:1.3rem;gap:.5rem}.topo .marca svg{width:1.9rem}.topo .botao{padding-inline:.9rem}}
+@media(max-width:370px){.topo{gap:.3rem}.topo .marca{font-size:1.02rem;gap:.4rem}.topo .marca svg{width:1.6rem}.topo .botao{padding-inline:.7rem;font-size:.92rem}}
+.ir{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem 1.5rem;margin-top:1.5rem}.ir .botao{margin:0!important}.ir a:not(.botao){padding:.6rem 0;font-weight:700}
+@media(max-aspect-ratio:9/10){.ir{margin-top:1rem}}@media(max-height:480px){.ir{margin-top:.7rem}}
+@media(max-width:370px){.ir{column-gap:.9rem}.ir .botao{padding-inline:.9rem;font-size:.95rem}.ir a:not(.botao){font-size:.95rem}}

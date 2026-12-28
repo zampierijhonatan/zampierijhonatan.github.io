@@ -36,9 +36,9 @@ output{min-width:5em;text-align:center;font-size:.85rem}
 [data-service=aplicativo] .foto{width:auto;height:74%;top:15%;left:74%;border:6px solid #130d1e;border-radius:2.2rem;outline:2px solid #d8b6ff88;transform:translateX(-50%) rotate(8deg);box-shadow:1rem 2rem 4rem #0d051aaa;z-index:1}
 main>section:not(.abertura){display:grid;grid-template-columns: .9fr 1fr;gap:9%;padding:6rem var(--borda);border-bottom:1px solid var(--linha)}
 h2{font-size:clamp(2.25rem,3.9vw,5rem);text-wrap:balance}
-.rotulo+h2,h2+p,.teste,.amostra{margin-top:1.2rem}
+.rotulo+h2,h2+p,.amostra{margin-top:1.2rem}
 .projeto{background:#1b100c}
-.teste{display:inline-block;font-weight:700}
+.teste{display:inline-block;margin-top:.7rem;padding:.6rem 0;font-weight:700}
 .amostra{color:var(--brasa)}
 legend{margin-bottom:1rem}
 label,summary{display:flex;gap:.85rem;align-items:center;cursor:pointer;border-top:1px solid var(--linha);padding:1.05rem 0;font-weight:650}
