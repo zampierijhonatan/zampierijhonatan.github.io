@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apotraining: o app de treino que eu criei | Jhonatan Zampieri</title>
+<meta name="description" content="Veja por dentro o Apotraining, o app de treino que eu criei do zero: séries, cargas, amigos e ranking. Conheça o projeto e peça o seu aplicativo.">
+<link rel="canonical" href="https://jhonatanzampieri.com.br/desenvolvimento-de-aplicativos/apotraining/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Apotraining: o app de treino que eu criei | Jhonatan Zampieri">
+<meta property="og:description" content="Veja por dentro o Apotraining, o app de treino que eu criei do zero: séries, cargas, amigos e ranking. Conheça o projeto e peça o seu aplicativo.">
+<meta property="og:url" content="https://jhonatanzampieri.com.br/desenvolvimento-de-aplicativos/apotraining/">
+<meta property="og:image" content="https://jhonatanzampieri.com.br/img/og-apotraining.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fiz o app que faltava no meu treino.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="apple-touch-icon" href="../../icone-180.png">
+<link rel="preload" href="../../fontes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../servicos.css?v=2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Apotraining: o app de treino que eu criei","url":"https://jhonatanzampieri.com.br/desenvolvimento-de-aplicativos/apotraining/","description":"Veja por dentro o Apotraining, o app de treino que eu criei do zero: séries, cargas, amigos e ranking. Conheça o projeto e peça o seu aplicativo.","areaServed":"Brasil","provider":{"@type":"Person","name":"Jhonatan Zampieri","url":"https://jhonatanzampieri.com.br/","@id":"https://jhonatanzampieri.com.br/#jhonatan"}}</script>
+<script defer src="../../servicos.js"></script>
+<link rel="stylesheet" href="../../especialidades.css?v=3">
+<script defer src="../../especialidades.js"></script>
+<script type="module" src="../../apotraining.js?v=1"></script>
+</head>
+<body class="apo" data-service="aplicativo">
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header><a class="marca" href="../../"><svg viewBox="9 8.5 46.5 47" aria-hidden="true"><path d="M19 9h9.5v35A11 11 0 0 1 17.5 55H9.5v-9.5h6A3.5 3.5 0 0 0 19 42zM33 9h22v10L43.8 45.5H55V55H33V45L44.2 18.5H33z"/></svg>Jhonatan Zampieri</a><nav aria-label="Serviços"><a href="../../criacao-de-sites/" >Sites</a><a href="../../sistemas-sob-medida/" >Sistemas</a><a href="../../desenvolvimento-de-aplicativos/" aria-current="location">Aplicativos</a></nav><a class="botao" data-zap href="https://wa.me/5519994893504?text=Oi%2C%20Jhonatan!%20Quero%20conversar%20sobre%20um%20aplicativo%20sob%20medida%2C%20depois%20de%20ver%20o%20Apotraining.">WhatsApp ↗</a></header>
+<main id="conteudo">
+<section class="capa">
+<div><p class="rotulo">Projeto próprio · Apotraining</p><h1>Fiz o app que faltava no meu treino.</h1><p>Eu treino e queria registrar as cargas do meu jeito. Criei o Apotraining, que hoje eu e alguns conhecidos usamos. As telas são reais, com pessoas e números inventados.</p>
+<a href="#orcamento" class="botao">Orçamento pelo WhatsApp ↓</a></div>
+<div class="exemplo"><div class="telas" id="telas" tabindex="0" role="group" aria-label="Telas do Apotraining. No celular, arraste para o lado para ver as outras."><figure><div class="fone"><img src="../../img/apo-treino.webp" width="780" height="1688" alt="Tela do treino de segunda, com três séries marcadas, a carga e as repetições de cada uma" fetchpriority="high"></div><figcaption>Um toque marca a série e guarda a carga.</figcaption></figure><figure><div class="fone"><img src="../../img/apo-amigos.webp" width="780" height="1688" alt="Tela de amigos com o treino de uma colega, os exercícios e um botão para copiar o treino" fetchpriority="low"></div><figcaption>O treino de um amigo pode virar o seu.</figcaption></figure><figure><div class="fone"><img src="../../img/apo-ranking.webp" width="780" height="1688" alt="Tela do ranking com três atletas em ordem de carga total" fetchpriority="low"></div><figcaption>Quem somou mais carga fica no topo.</figcaption></figure></div>
+<div class="abas" role="group" aria-label="Escolher a tela"><button type="button" aria-pressed="true">Treino</button><button type="button" aria-pressed="false">Amigos</button><button type="button" aria-pressed="false">Ranking</button></div></div>
+</section>
+<section class="projeto"><div><p class="rotulo">O que deu mais trabalho</p><h2>Uma série marcada mexe na lista de todo mundo.</h2></div>
+<div><p>Para uma pessoa só, basta guardar a carga. Com amigos no app, cada série também precisa virar um número, somar no total de quem treinou e mudar a ordem do ranking. Marque as séries abaixo e veja a sua posição.</p><div class="placar" id="placar"><div role="group" aria-label="Suas séries de hoje"><button type="button" data-valor="400" aria-pressed="true"><strong>Supino</strong><small>40 kg × 10</small></button><button type="button" data-valor="500" aria-pressed="false"><strong>Remada</strong><small>50 kg × 10</small></button><button type="button" data-valor="800" aria-pressed="false"><strong>Agachamento</strong><small>80 kg × 10</small></button><button type="button" data-valor="1200" aria-pressed="false"><strong>Leg press</strong><small>120 kg × 10</small></button></div>
+<ol><li data-nome="Bia" data-total="2600"><span>Bia</span><b>2.600 kg</b><em aria-hidden="true"><i style="width:100%"></i></em></li><li data-nome="Caio" data-total="1900"><span>Caio</span><b>1.900 kg</b><em aria-hidden="true"><i style="width:73.07692307692308%"></i></em></li><li data-nome="Lia" data-total="1100"><span>Lia</span><b>1.100 kg</b><em aria-hidden="true"><i style="width:42.30769230769231%"></i></em></li><li data-nome="você" data-total="400" class="eu"><span>Você</span><b>400 kg</b><em aria-hidden="true"><i style="width:15.384615384615385%"></i></em></li></ol>
+<output>Você está em 4º. Faltam 700 kg para alcançar Lia.</output><small>Exemplo simplificado, com pessoas e cargas inventadas.</small></div><a class="teste" href="../">Ver desenvolvimento de aplicativos →</a> <a class="teste" href="https://app-para-treino.vercel.app/" target="_blank" rel="noopener">Abrir o Apotraining ↗</a></div></section>
+<section class="etapas"><div><p class="rotulo">Como funciona</p><h2>Da primeira série ao ranking</h2></div>
+<ol><li><h3>A pessoa abre o dia</h3><p>Cada dia da semana tem o seu treino, com os exercícios e as séries já na ordem.</p></li>
+<li><h3>Marca cada série</h3><p>A carga e as repetições ficam na mesma linha. Um toque registra a série.</p></li>
+<li><h3>Mostra aos amigos</h3><p>O treino concluído aparece para quem acompanha. Dá para reagir, comentar e copiar o treino.</p></li>
+<li><h3>Sobe na lista</h3><p>O ranking multiplica a carga pelas repetições, soma tudo e coloca as pessoas em ordem.</p></li></ol></section>
+<section class="combina"><div><p class="rotulo">Quem fez</p><h2>O que é meu neste projeto</h2></div>
+<div><dl><dt>A ideia</dt><dd>Veio do meu próprio treino. Ninguém encomendou o app.</dd>
+<dt>O visual</dt><dd>Criei a marca e desenhei as telas.</dd>
+<dt>A programação</dt><dd>Programei o app inteiro, do registro das séries ao ranking.</dd></dl></div></section>
+<section class="combina"><div><p class="rotulo">No seu projeto</p><h2>O que eu levo do Apotraining para o seu app</h2></div>
+<div><dl><dt>A tarefa principal vem primeiro</dt><dd>Quem está no meio de uma série não quer procurar botão. Começo pelo que a pessoa mais repete no seu app.</dd>
+<dt>As regras são simples de explicar</dt><dd>Ranking, pontos ou metas só funcionam quando todo mundo entende a conta. Defino isso com você antes de programar.</dd>
+<dt>A parte social vem depois</dt><dd>O app precisa ser útil para uma pessoa sozinha. Amigos e comentários entram quando a base já funciona.</dd></dl><a class="teste" href="#orcamento">Contar a minha ideia ↓</a></div></section>
+<section id="orcamento"><div><p class="rotulo">Orçamento</p><h2>Que app você quer criar?</h2><p>Atendo todo o Brasil. A opção escolhida prepara uma mensagem para você revisar e me enviar pelo WhatsApp. Eu respondo pessoalmente e preparo sua proposta.</p></div>
+<div><fieldset class="escolha"><legend>Qual assunto quer tratar comigo?</legend>
+<label><input type="radio" name="quero" data-info="Me conte quem vai usar e o que essa pessoa precisa fazer. Eu digo por onde começaria." value="https://wa.me/5519994893504?text=Oi%2C%20Jhonatan!%20Quero%20conversar%20sobre%20um%20aplicativo%20para%20uma%20ideia%20que%20eu%20tenho." checked>Tenho uma ideia de app</label>
+<label><input type="radio" name="quero" data-info="Me conte como você passa os treinos hoje. Vemos o que o aluno registra e o que você acompanha." value="https://wa.me/5519994893504?text=Oi%2C%20Jhonatan!%20Quero%20conversar%20sobre%20um%20aplicativo%20para%20academia%20ou%20personal%20trainer." >Academia ou personal</label>
+<label><input type="radio" name="quero" data-info="Me conte o que as pessoas vão comparar ou compartilhar. Defino com você a regra antes das telas." value="https://wa.me/5519994893504?text=Oi%2C%20Jhonatan!%20Quero%20conversar%20sobre%20um%20aplicativo%20com%20amigos%2C%20pontos%20ou%20ranking." >Amigos, pontos ou ranking</label>
+</fieldset><p id="explicacao" aria-live="polite">Me conte quem vai usar e o que essa pessoa precisa fazer. Eu digo por onde começaria.</p><a id="zap-final" class="botao" href="https://wa.me/5519994893504?text=Oi%2C%20Jhonatan!%20Quero%20conversar%20sobre%20um%20aplicativo%20para%20uma%20ideia%20que%20eu%20tenho.">Pedir orçamento no WhatsApp ↗</a></div></section>
+<section class="faq"><h2>Perguntas frequentes</h2><div><details><summary>O Apotraining foi feito para um cliente?</summary><p>Não. É um projeto meu, que nasceu do meu treino. Por isso posso mostrar as telas por dentro.</p></details>
+<details><summary>Posso testar o app?</summary><p>Pode. Ele abre no navegador do celular e tem uma entrada para visitantes, sem criar conta.</p></details>
+<details><summary>As pessoas das telas existem?</summary><p>Não. Os nomes, os treinos e as cargas foram inventados para a demonstração.</p></details>
+<details><summary>Você faz um app para a minha academia?</summary><p>Faço. O Apotraining serve de ponto de partida para a conversa, mas o seu app segue a rotina dos seus alunos e professores.</p></details>
+<details><summary>O app precisa estar na loja do celular?</summary><p>Nem sempre. O Apotraining abre pelo navegador. Se o seu precisar estar nas lojas, isso entra na proposta.</p></details>
+<details><summary>Quanto custa um app assim?</summary><p>Depende do que a primeira versão precisa fazer. Contas, área social e pagamentos aumentam o trabalho. Você recebe a proposta, com valor e prazo, antes de eu começar.</p></details></div></section>
+<section class="vizinhas"><h2>Veja também</h2>
+<ul><li><a href="../../desenvolvimento-de-aplicativos/mvp/"><img src="../../img/og-mvp.jpg" alt="" width="1200" height="630" loading="lazy"><span><strong>Primeira versão do app (MVP)</strong>Uma versão pequena para testar a ideia com usuários.</span></a></li>
+<li><a href="../../sistemas-sob-medida/plato/"><img src="../../img/og-plato.jpg" alt="" width="1200" height="630" loading="lazy"><span><strong>Platô, por dentro</strong>O sistema para restaurantes que eu programei.</span></a></li></ul></section>
+</main>
+<footer><a href="../../">← Portfólio de Jhonatan Zampieri</a><nav aria-label="Outros serviços"><a href="../../criacao-de-sites/" >Sites</a><a href="../../sistemas-sob-medida/" >Sistemas</a><a href="../../desenvolvimento-de-aplicativos/" aria-current="page">Aplicativos</a></nav><a data-zap href="https://wa.me/5519994893504?text=Oi%2C%20Jhonatan!%20Quero%20conversar%20sobre%20um%20aplicativo%20sob%20medida%2C%20depois%20de%20ver%20o%20Apotraining.">WhatsApp ↗</a><button id="privacidade" type="button">Cookies</button></footer>
+<style>
+#privacidade{background:none;border:0;text-decoration:underline;padding:.4rem;font:inherit}
+#metricas{--alto:2.75rem;position:fixed;inset:auto 0 0;z-index:9999;display:flex;align-items:center;justify-content:center;gap:.4rem 1.2rem;min-height:var(--alto);padding:0 var(--borda) env(safe-area-inset-bottom);background:#071d1b;color:#fff3e4;font:.94rem/1.3 Mona,sans-serif;box-sizing:border-box}
+#metricas[hidden]{display:none}
+#metricas p{margin:0;white-space:nowrap}
+#metricas .curto{display:none}
+#metricas div{display:flex;gap:.3rem}
+#metricas button{min-height:var(--alto);padding:0 .7rem;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:.22em;cursor:pointer}
+/* Com a faixa na tela, os textos do filme e o rodapé sobem o que ela ocupa. */
+html:has(#metricas:not([hidden])) .viva .fala{bottom:calc(2.75rem + 1.1rem + env(safe-area-inset-bottom))}
+html:has(#metricas:not([hidden])) footer{padding-bottom:4.6rem}
+@media(max-width:999px){#metricas{justify-content:space-between;gap:.4rem;font-size:14px}#metricas:not(.completo) .longo{display:none}#metricas:not(.completo) .curto{display:inline}#metricas.completo{flex-wrap:wrap;padding-top:.7rem}#metricas.completo p{white-space:normal}#metricas div{margin-right:-.7rem}#metricas.completo div{margin:0 -.7rem}html:has(#metricas.completo:not([hidden])) footer{padding-bottom:8rem}}
+@media(max-width:389px){#metricas:not(.completo){font-size:13px}#metricas:not(.completo) button{padding:0 .5rem}#metricas:not(.completo) div{gap:0;margin-right:-.5rem}}
+@media(prefers-reduced-motion:no-preference){.viva .fala{transition:bottom .3s}}
+@media(max-height:480px){#metricas{--alto:2rem}html:has(#metricas:not([hidden])) .viva .fala{bottom:2.3rem}}
+</style>
+<aside id="metricas" hidden aria-label="Preferências de cookies">
+  <p><span class="longo">Posso usar cookies do Google Analytics para medir visitas, serviços de interesse e cliques no WhatsApp?</span><span class="curto">Cookies do Google Analytics?</span></p>
+  <div><button type="button" value="no">Recusar</button><button type="button" value="yes">Aceitar</button></div>
+</aside>
+
+</body></html>
