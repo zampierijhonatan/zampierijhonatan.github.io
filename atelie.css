@@ -95,29 +95,34 @@
 .servicos{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;padding-top:min(4.5rem,8vh);background:var(--sala)}
 .servicos h2{padding:0 var(--borda) min(2.6rem,5vh);font-size:clamp(2.5rem,min(4.4vw,9vh),6.2rem)}
 .servicos ul{flex:1;display:flex;margin:0;padding:0;list-style:none}
-.servicos li{flex:1 1 0;min-width:0;display:flex;transition:flex-grow .6s cubic-bezier(.3,.9,.3,1)}
-.servicos a{position:relative;isolation:isolate;flex:1;min-width:0;overflow:hidden;min-height:min(38rem,70vh);padding:min(2.6rem,5vh) clamp(1.4rem,2.4vw,3.4rem);text-decoration:none}
-.servicos li:first-child a{padding-left:var(--borda)}
-.servicos a:focus-visible{outline-offset:-6px}
+.servicos li{flex:1 1 0;min-width:0;display:flex;flex-direction:column;transition:flex-grow .6s cubic-bezier(.3,.9,.3,1)}
+.servicos li>a{display:flex;flex-direction:column;align-items:flex-start;position:relative;isolation:isolate;flex:1;min-width:0;overflow:hidden;min-height:min(33rem,60vh);padding:min(2.6rem,5vh) clamp(1.4rem,2.4vw,3.4rem);text-decoration:none}
+.servicos li:first-child :is(li>a,.mais){padding-left:var(--borda)}
+.mais{display:flex;flex-direction:column;justify-content:center;min-height:6.4rem;padding:.45rem clamp(1.4rem,2.4vw,3.4rem)}
+.mais a{align-self:flex-start;display:flex;align-items:center;min-height:2.75rem;font-weight:650;text-decoration:underline;text-underline-offset:.25em}
+.s-site .mais{background:#134b45}.s-sistema .mais{background:#1539ad}.s-app .mais{background:#5a2bb5}
+.servicos li>a:focus-visible{outline-offset:-6px}
 .servicos h3{font-size:clamp(2.8rem,min(4.8vw,10vh),6.8rem);font-weight:820;font-stretch:75%;letter-spacing:-.022em;line-height:.96}
 .servicos p{width:min(19em,100%);margin-top:.9rem;min-height:4.35em;font-size:1.13rem;line-height:1.45}
 .servicos b{display:inline-block;margin-top:.8rem;font-weight:700;text-decoration:underline;text-underline-offset:.22em}
 .servicos img{position:absolute;z-index:-1;max-width:none;transition:transform .6s cubic-bezier(.3,.9,.3,1)}
-.s-site a{background:#0d3a36}.s-sistema a{background:#1c49d6}.s-app a{background:radial-gradient(circle at 56% 74%,#a04dff,#0000 62%),#43208a}
-.s-site img{right:0;bottom:0;width:auto;height:66%;-webkit-mask-image:linear-gradient(#0000,#000 16%);mask-image:linear-gradient(#0000,#000 16%)}
-.s-sistema img{left:clamp(1.4rem,2.4vw,3.4rem);bottom:-4%;width:auto;height:58%;border:.5rem solid #0a0f1f;border-radius:1.1rem;box-shadow:0 2rem 4rem #0415}
-.s-app img{left:50%;bottom:-14%;width:auto;height:72%;border:.5rem solid #0a0612;border-radius:2.4rem;box-shadow:0 2rem 5rem #1a0540cc;transform:translateX(-50%) rotate(7deg)}
-@media(hover:hover) and (min-width:901px){.servicos li:is(:hover,:focus-within){flex-grow:1.35}.servicos a:hover b{color:var(--brasa)}.s-sistema a:hover img{transform:translateY(-4%)}.s-app a:hover img{transform:translate(-50%,-5%) rotate(3deg)}}
+.s-site>a{background:#0d3a36}.s-sistema>a{background:#1c49d6}.s-app>a{background:radial-gradient(circle at 56% 74%,#a04dff,#0000 62%),#43208a}
+.s-site img{right:0;bottom:0;width:auto;height:66%;-webkit-mask-image:linear-gradient(#0000,#000 16%),linear-gradient(90deg,#0000,#000 22%);mask-image:linear-gradient(#0000,#000 16%),linear-gradient(90deg,#0000,#000 22%);-webkit-mask-composite:source-in;mask-composite:intersect}
+/* Painel e celular ocupam só o espaço que sobra abaixo do texto e saem por baixo da sala. */
+.servicos :is(.s-sistema,.s-app) img{position:relative;flex:1 1 0;min-height:0;height:auto;margin-top:1.5rem;object-fit:cover;object-position:0 0}
+.s-sistema img{width:max(100%,34rem);margin-bottom:-4.5rem;border:.5rem solid #0a0f1f;border-radius:1.1rem;box-shadow:0 2rem 4rem #0415}
+.s-app img{align-self:center;width:min(56%,14.5rem);margin-bottom:-6rem;border:.5rem solid #0a0612;border-radius:2.4rem;box-shadow:0 2rem 5rem #1a0540cc;transform:rotate(7deg)}
+@media(hover:hover) and (min-width:901px){.servicos li:is(:hover,:focus-within){flex-grow:1.35}.servicos a:hover b,.mais a:hover{color:var(--brasa)}.s-sistema>a:hover img{transform:translateY(-4%)}.s-app>a:hover img{transform:translateY(-3%) rotate(3deg)}}
 @media(max-width:900px){
 .crie{grid-template-columns:minmax(0,1fr);gap:1.1rem;padding-block:3rem}.crie h2{font-size:clamp(2.2rem,10vw,5rem)}.crie-nome span{margin-bottom:.3rem}.dica{justify-content:space-between;padding-top:.7rem;min-height:0;font-size:1rem;gap:.5rem}.pontos{gap:.35rem}.crie-form{display:contents}
 .crie-pe{order:1}.crie-pe .botao{width:100%}
 /* No celular o site vem antes do nome: quem digita vê o resultado na mesma tela. */
 .crie-titulo{order:-2}.telas{order:-1}.navegador{box-shadow:0 .8rem 2rem #0006}.crie-nome{position:relative}.navegador-topo{padding-right:.3rem;gap:.1rem}.navegador-topo i{display:none}.navegador-topo span{max-width:none;margin:0 .4rem 0 0}
 .telas{padding:0}.aparelho{display:none}.navegador .vitrine{height:min(max(100vw - 2*var(--borda) + 4px,42vh),72vh);height:min(max(100vw - 2*var(--borda) + 4px,42svh),72svh);min-height:17rem}
-.servicos{min-height:0;padding-top:3.6rem}.servicos ul{flex-direction:column}.servicos li{flex:none}.servicos a,.servicos li:first-child a{min-height:min(36rem,132vw);padding:2.2rem var(--borda)}.servicos h3{font-size:clamp(3.2rem,15vw,6.5rem)}.servicos p{width:min(22em,100%);min-height:0}
-.s-site img{height:62%}.s-sistema img{left:var(--borda);height:52%}.s-app img{height:74%;bottom:-26%}}
+.servicos{min-height:0;padding-top:3.6rem}.servicos ul{flex-direction:column}.servicos li{flex:none}.servicos li>a{min-height:min(36rem,132vw);padding:2.2rem var(--borda)}.mais{min-height:0;padding:.7rem var(--borda)}.servicos h3{font-size:clamp(3.2rem,15vw,6.5rem)}.servicos p{width:min(22em,100%);min-height:0}
+.s-site img{height:62%}.s-app img{width:min(58%,17rem)}}
 /* Notebook baixo: tudo continua numa tela só. */
-@media(min-width:901px) and (max-height:780px){.crie{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);padding-block:1rem}.crie h2{font-size:clamp(2.1rem,8vh,3.6rem)}.crie-form{gap:1.2rem}.dica{padding-top:.6rem;min-height:0}.navegador .vitrine{height:min(36vw,72vh)}.s-site img{height:57%}.s-sistema img{height:53%}.s-app img{height:62%}}
+@media(min-width:901px) and (max-height:780px){.crie{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);padding-block:1rem}.crie h2{font-size:clamp(2.1rem,8vh,3.6rem)}.crie-form{gap:1.2rem}.dica{padding-top:.6rem;min-height:0}.navegador .vitrine{height:min(36vw,72vh)}.s-site img{height:57%}}
 /* Nome comprido quebra a linha antes de passar por baixo do celular ao lado. */
 @media(min-width:901px){.navegador .elegante .nm{max-width:62cqw}}
 @media(prefers-reduced-motion:reduce){.ousado .fx span{animation:none}}
@@ -125,6 +130,5 @@
 @media(min-aspect-ratio:47/20) and (min-width:1500px){
 .navegador .vitrine{height:min(78vh,74vh)}.aparelho{width:26vh}
 .servicos li:is(:first-child,:last-child){flex-basis:var(--lado)}
-.s-site img{-webkit-mask-image:linear-gradient(#0000,#000 16%),linear-gradient(90deg,#0000,#000 22%);mask-image:linear-gradient(#0000,#000 16%),linear-gradient(90deg,#0000,#000 22%);-webkit-mask-composite:source-in;mask-composite:intersect}
-.s-app img{left:calc((100% - var(--lado))/2)}.s-app a{background:radial-gradient(circle at calc((100% - var(--lado))*.56) 74%,#a04dff,#0000 min(62%,75vh)),#43208a}
+.s-app img{left:calc(var(--lado)/-2)}.s-app>a{background:radial-gradient(circle at calc((100% - var(--lado))*.56) 74%,#a04dff,#0000 min(62%,75vh)),#43208a}
 }
