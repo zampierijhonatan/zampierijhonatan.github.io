@@ -12,7 +12,9 @@ a{color:inherit;text-underline-offset:.22em}img{max-width:100%;height:auto;displ
 .so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .botao{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.65rem 1.5rem;border-radius:6px;background:var(--luz);color:#1a0c06;font-weight:700;text-decoration:none;transition:background .2s}
 .botao:hover{background:var(--brasa)}
-.topo{display:flex;align-items:center;gap:1.8rem;padding:1.1rem var(--borda)}:root{--borda:clamp(1.25rem,4vw,6rem)}
+.topo{display:flex;align-items:center;gap:1.8rem;padding:1.1rem var(--borda)}:root{--borda:clamp(1.25rem,4vw,6rem);--lado:0px}
+/* Monitor ultrawide: o fundo vai de ponta a ponta e o conteúdo fica num palco central. --lado é a sobra de cada lado. */
+@media(min-aspect-ratio:47/20) and (min-width:1500px){:root{--lado:calc((100vw - 235vh)/2);--borda:calc(var(--lado) + clamp(1.25rem,4vw,6rem))}}
 .marca{display:flex;align-items:center;gap:.7rem;font-weight:820;font-stretch:75%;font-size:1.45rem;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;margin-right:auto;padding:.5rem 0}
 .marca svg{width:2.1rem;height:2.1rem;fill:#ffb066}.topo nav{display:flex;gap:1.6rem}.topo nav a{text-decoration:none;padding:.6rem 0}.topo nav a:hover{text-decoration:underline}
 #tela,.palco{display:none}.fala{padding:3rem var(--borda);max-width:46rem}
@@ -125,3 +127,15 @@ footer{padding-block:1.4rem 1.8rem;display:flex;flex-wrap:wrap;gap:.3rem 2.2rem;
 html{--sai:-28%;--entra:100%}html.sobe{--sai:28%;--entra:-100%}
 ::view-transition-old(root),::view-transition-new(root){animation:.72s cubic-bezier(.72,0,.16,1) both;mix-blend-mode:normal}::view-transition-old(root){animation-name:sai}::view-transition-new(root){animation-name:entra}
 [tabindex="-1"]:focus{outline:none}.quadro[data-mira="1"],.quadro[data-mira="1"] .fala{cursor:pointer}
+/* Ultrawide, continuação */
+@media(min-aspect-ratio:47/20) and (min-width:1500px){
+.viva .palco{inset-inline:var(--lado)}.viva .fala{width:calc(var(--lado) + 98vh)}.viva .fala[data-cena="2"]{width:calc(var(--lado) + min(46rem,84vh))}
+}
+@media(min-aspect-ratio:21/10) and (min-width:1500px){
+/* Treino em três partes: aplicativo, texto e gráfico, cada um com o seu espaço. */
+.outros{grid-template-columns:auto minmax(0,1fr);column-gap:clamp(4rem,11vh,9rem)}.app{width:31rem}
+.outros-texto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:1fr auto auto 1fr;column-gap:clamp(3rem,9vh,7rem)}.outros-texto h2{align-self:end}.outros-texto a{justify-self:start;align-self:start}
+.grafico{grid-column:2;grid-row:1/-1;align-self:center;width:100%;max-width:none;margin-top:0}.barras{height:min(44vh,26rem)}
+/* Os três passos com as legendas na mesma tela. */
+.como{padding-block:min(5rem,9vh) min(4.5rem,8vh)}.como ol{margin-top:min(2.4rem,4.5vh)}.cena-passo{height:min(27vw,48vh)}
+}

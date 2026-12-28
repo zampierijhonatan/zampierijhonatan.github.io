@@ -121,3 +121,10 @@
 /* Nome comprido quebra a linha antes de passar por baixo do celular ao lado. */
 @media(min-width:901px){.navegador .elegante .nm{max-width:62cqw}}
 @media(prefers-reduced-motion:reduce){.ousado .fx span{animation:none}}
+/* Ultrawide: as três salas continuam de ponta a ponta, mas o conteúdo delas segue o palco central. */
+@media(min-aspect-ratio:47/20) and (min-width:1500px){
+.navegador .vitrine{height:min(78vh,74vh)}.aparelho{width:26vh}
+.servicos li:is(:first-child,:last-child){flex-basis:var(--lado)}
+.s-site img{-webkit-mask-image:linear-gradient(#0000,#000 16%),linear-gradient(90deg,#0000,#000 22%);mask-image:linear-gradient(#0000,#000 16%),linear-gradient(90deg,#0000,#000 22%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.s-app img{left:calc((100% - var(--lado))/2)}.s-app a{background:radial-gradient(circle at calc((100% - var(--lado))*.56) 74%,#a04dff,#0000 min(62%,75vh)),#43208a}
+}

@@ -95,3 +95,8 @@ footer nav{width:100%;flex-wrap:wrap}
 [data-service=site] .foto{object-position:57% center}
 [data-service=site] .tons{left:77%}
 }
+/* Ultrawide: a imagem mantém o tamanho natural no palco central e se dissolve na cor do cenário, sem passar por trás do texto. */
+@media(min-aspect-ratio:21/10) and (min-width:1900px){
+:is([data-service=site],[data-service=sistema]) .foto{inset:0 auto 0 50%;width:auto;max-width:none;aspect-ratio:16/9;object-position:center;transform:translateX(-46%);-webkit-mask-image:linear-gradient(90deg,#0000,#000 22%,#000 94%,#0000);mask-image:linear-gradient(90deg,#0000,#000 22%,#000 94%,#0000)}
+[data-service=site] .arte{background:#0f3733}[data-service=sistema] .arte{background:#0f2f9e}
+}

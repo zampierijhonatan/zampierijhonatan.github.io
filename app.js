@@ -103,7 +103,7 @@ if (vivo()) { escala(); addEventListener('scroll', quieto, { passive: true }); q
 async function ligar() {
   if (!vivo()) return;
   try {
-    const m = await import('./cenas.js?v=18');
+    const m = await import('./cenas.js?v=19');
     cena3d = await m.filme($('#tela'), { calmo, posicao, aoQuadro, aoEscolher: cor => { $(`[value=${cor}]`).checked = true; atualizar(); } }); atualizar();
   } catch (e) { filme.classList.remove('viva'); falas.forEach(({ e }) => e.removeAttribute('style')); palco.removeAttribute('style'); simples(); console.info('3D indisponível, usando imagens'); }
 }
