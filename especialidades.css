@@ -40,7 +40,7 @@ td:last-child{color:#02674d;font-weight:650}
 .celular{position:relative;width:min(100%,21em);padding:1em 1.35em 1.8em;border-radius:2.5em;border:6px solid #0a0611;outline:2px solid #c194eb;background:linear-gradient(165deg,#3f2262,#130c20 64%);color:#faf5ff}
 .ilha{background:#080411;border-radius:3em;margin:0 auto 2em;width:35%;height:1.35em}
 .celular small{letter-spacing:.1em;color:#dab6ff;font-weight:700;font-size:.69em}
-.celular h3{margin:.35em 0 .8em;font-size:2.15em;font-stretch:75%;line-height:1}
+.celular .titulo{font-weight:700;margin:.35em 0 .8em;font-size:2.15em;font-stretch:75%;line-height:1}
 .sessao{padding:1em;background:#ffffff12;border-radius:1em}
 .horas{display:grid;grid-template-columns:repeat(3,1fr);gap:.45em;margin:1.1em 0}
 .horas button{background:#fff1;border:1px solid #ffffff36}
@@ -168,3 +168,4 @@ body.plato main>section.capa{grid-template-columns:minmax(0,1fr);padding-block:2
 .conta li{grid-template-columns:1fr auto;row-gap:0}.conta li button{grid-area:1/2/3/3;width:6.4rem}.conta li em{grid-area:2/1}
 .conta dl{grid-template-columns:1fr 1fr}
 }
+body.vitrine main>.vizinhas{background:#3f1a0e}body.festa main>.vizinhas{background:#5a153d}body.plato main>.vizinhas{background:#0d2b99}

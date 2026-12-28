@@ -119,3 +119,15 @@ main>.faq,body>footer{background:color-mix(in srgb,var(--cena) 46%,var(--noite))
 .combina dl{display:grid;margin:0}.combina dd{max-width:43ch;margin:.35rem 0 1.6rem}
 @media(max-width:780px){.etapas li{grid-template-columns:2.4rem 1fr}}
 .teste:has(+.teste){margin-right:1.4rem}
+/* Veja também: as páginas mais parecidas com a que a pessoa está lendo. */
+main>.vizinhas{background:color-mix(in srgb,var(--cena) 66%,var(--noite))}
+.vizinhas ul{display:grid;gap:1.3rem;margin:0;padding:0;list-style:none}
+.vizinhas a{display:grid;grid-template-columns:8.5rem 1fr;align-items:center;gap:1.3rem;text-decoration:none;border-radius:1.2rem}
+.vizinhas img{width:100%;height:auto;aspect-ratio:1.05;object-fit:cover;object-position:100% 50%;border-radius:1.2rem}
+.vizinhas strong{display:block;margin-bottom:.25rem;font-size:1.35rem;font-weight:750;line-height:1.2;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
+.vizinhas a:hover strong{color:var(--brasa)}
+.perdida .saidas{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin-top:1.4rem;pointer-events:auto}
+.perdida .saidas a{padding:.55rem 0;font-weight:650}
+html:has(.perdida){background:color-mix(in srgb,#174a43 46%,var(--noite))}
+@media(min-width:781px){main>.perdida{min-height:clamp(600px,100svh - 7rem,1250px)}.perdida .texto{width:43%}.perdida h1{font-size:clamp(2.8rem,4.9vw,6rem)}}
+@media(max-width:780px){.vizinhas a{grid-template-columns:6.5rem 1fr;gap:1rem}.vizinhas strong{font-size:1.2rem}}
