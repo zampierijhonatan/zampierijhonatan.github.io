@@ -18,8 +18,8 @@
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="preload" href="fontes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=20">
-<link rel="stylesheet" href="atelie.css?v=1">
+<link rel="stylesheet" href="estilo.css?v=21">
+<link rel="stylesheet" href="atelie.css?v=8">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Person","@id":"https://jhonatanzampieri.com.br/#jhonatan","name":"Jhonatan Zampieri","jobTitle":"Desenvolvedor de sites e sistemas","url":"https://jhonatanzampieri.com.br/","sameAs":["https://github.com/zampierijhonatan","https://www.linkedin.com/in/jhonatan-zampieri-b2779726b/"]},
@@ -68,24 +68,27 @@
 </div>
 
 <section class="crie" id="crie">
-  <div class="crie-topo">
-    <h2>Me diga qual é o seu negócio e veja o site aparecer</h2>
-    <form id="crie-form">
-      <label class="crie-nome"><span>Ele se chama</span><input id="crie-nome" type="text" maxlength="32" autocomplete="off" placeholder="Café da Praça"></label>
-      <div class="opcoes" role="radiogroup" aria-label="Tipo de negócio"><label><input type="radio" name="ramo" value="cafe" checked><span>Cafeteria</span></label><label><input type="radio" name="ramo" value="barbearia"><span>Barbearia</span></label><label><input type="radio" name="ramo" value="flores"><span>Floricultura</span></label><label><input type="radio" name="ramo" value="pet"><span>Pet shop</span></label><label><input type="radio" name="ramo" value="advocacia"><span>Advocacia</span></label></div>
-      <div class="opcoes" role="radiogroup" aria-label="Jeito do site"><label><input type="radio" name="jeito" value="ousado" checked><span>Ousado</span></label><label><input type="radio" name="jeito" value="elegante"><span>Elegante</span></label><label><input type="radio" name="jeito" value="divertido"><span>Divertido</span></label><label><input type="radio" name="jeito" value="direto"><span>Direto ao ponto</span></label><button class="surpresa" id="crie-surpresa" type="button">Me surpreenda</button></div>
-    </form>
+  <form class="crie-form" id="crie-form">
+    <div class="crie-titulo"><h2>Eu crio o site do seu negócio. Veja como ele pode ficar</h2><p>Estes são só exemplos. O seu eu desenho do zero, com as suas fotos e do seu jeito.</p></div>
+    <label class="crie-nome"><span>Nome do negócio</span><input id="crie-nome" type="text" maxlength="32" autocomplete="off" placeholder="Café da Praça"></label>
+    <div class="crie-pe"><a class="botao" id="crie-zap" data-zap href="https://wa.me/5519994893504">Quero que você faça o meu</a></div>
+  </form>
+  <div class="telas">
+    <div class="navegador">
+      <div class="navegador-topo"><i></i><i></i><i></i><span id="endereco" aria-hidden="true"></span><button id="volta" type="button" aria-label="Exemplo anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="avanca" type="button" aria-label="Próximo exemplo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      <div class="trilho" id="trilho" tabindex="0" role="group" aria-label="Exemplos de sites, arraste para o lado"></div>
+    </div>
+    <div class="aparelho" aria-hidden="true"><div class="vitrine" id="vitrine-cel"></div></div>
+    <p class="dica"><span>Arraste para o lado</span><span class="pontos" id="pontos" aria-hidden="true"></span></p>
   </div>
-  <div class="vitrine" id="vitrine" role="img" aria-label="Exemplo de site"></div>
-  <div class="crie-pe"><p>Isto é um exemplo, com textos e preços inventados. O seu eu desenho do zero, com as suas fotos e do seu jeito.</p><a class="botao" id="crie-zap" data-zap href="https://wa.me/5519994893504">Quero um site para o meu negócio</a></div>
 </section>
 
 <section class="servicos" id="servicos">
   <h2>O que eu posso criar para você</h2>
   <ul>
-    <li class="s-site"><a href="criacao-de-sites/"><h3>Sites</h3><p>Para apresentar sua empresa, mostrar produtos e receber pedidos de orçamento.<b>Ver como faço sites</b></p></a></li>
-    <li class="s-sistema"><a href="sistemas-sob-medida/"><h3>Sistemas</h3><p>Para trocar planilhas e tarefas repetidas por telas que sua equipe usa todo dia.<b>Ver como faço sistemas</b></p></a></li>
-    <li class="s-app"><a href="desenvolvimento-de-aplicativos/"><h3>Aplicativos</h3><p>Para seus clientes, sua equipe ou uma ideia nova, começando pela primeira versão.<b>Ver como faço aplicativos</b></p></a></li>
+    <li class="s-site"><a href="criacao-de-sites/"><h3>Sites</h3><p>Para apresentar sua empresa, mostrar produtos e receber pedidos de orçamento.</p><b>Ver como faço sites</b><img src="img/sem3d-abertura.webp" alt="" width="1920" height="1080" loading="lazy"></a></li>
+    <li class="s-sistema"><a href="sistemas-sob-medida/"><h3>Sistemas</h3><p>Para trocar planilhas e tarefas repetidas por telas que sua equipe usa todo dia.</p><b>Ver como faço sistemas</b><img src="img/painel-hd.webp" alt="" width="2186" height="1184" loading="lazy"></a></li>
+    <li class="s-app"><a href="desenvolvimento-de-aplicativos/"><h3>Aplicativos</h3><p>Para seus clientes, sua equipe ou uma ideia nova, começando pela primeira versão.</p><b>Ver como faço aplicativos</b><img src="img/treino.webp" alt="" width="780" height="1688" loading="lazy"></a></li>
   </ul>
 </section>
 
@@ -247,7 +250,7 @@ html:has(#metricas:not([hidden])) footer{padding-bottom:4.6rem}
 })();
 </script>
 <script type="module" src="demos.js?v=9"></script>
-<script type="module" src="app.js?v=19" onerror="document.getElementById('filme').classList.remove('viva')"></script>
-<script type="module" src="atelie.js?v=1"></script>
+<script type="module" src="app.js?v=20" onerror="document.getElementById('filme').classList.remove('viva')"></script>
+<script type="module" src="atelie.js?v=5"></script>
 </body>
 </html>

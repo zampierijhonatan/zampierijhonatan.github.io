@@ -57,7 +57,9 @@ let rumo = 1, antesS = 0; // 1 = descendo, 0 = subindo
 const suave = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 const posicao = () => Math.max(0, Math.min(FIM, -filme.getBoundingClientRect().top / quadro.offsetHeight));
 let mx = 0, my = 0, x = 0, y = 0; addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; } });
-const escala = () => { const w = innerWidth, h = vivo() ? quadro.offsetHeight : w / innerHeight < .9 ? 1e4 : palco.offsetHeight; raiz.setProperty('--k', w / h < .9 ? Math.min(1, w / 690, h / 1230) : Math.min(2.6, Math.max(.5, Math.min(w / 1600, h / 890)))); };
+// O painel é montado já no tamanho final (zoom) em vez de esticado pelo 3D: é o que deixa letras e números nítidos.
+const nitido = CSS.supports('zoom', '2');
+const escala = () => { const w = innerWidth, h = vivo() ? quadro.offsetHeight : w / innerHeight < .9 ? 1e4 : palco.offsetHeight; const k = w / h < .9 ? Math.min(1, w / 690, h / 1230) : Math.min(2.6, Math.max(.5, Math.min(w / 1600, h / 890))); raiz.setProperty('--k', k); if (nitido) raiz.setProperty('--z', Math.max(1, k * 1.3).toFixed(3)); };
 function aoQuadro(s, dt = .016) {
   let i = 3; while (i && s < INI[i]) i--; cena = i; const d = s - INI[i], D = DUR[i];
   // No fim de uma cena entra a cor da próxima; na volta, a cor da anterior.

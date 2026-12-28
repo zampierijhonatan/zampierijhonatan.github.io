@@ -1,26 +1,34 @@
 @font-face{font-family:Bodoni;src:url(fontes/bodoni-moda400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Fraunces;src:url(fontes/fraunces700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:Grotesk;src:url(fontes/space-grotesk700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
-/* Ateliê: o visitante descreve o negócio e o site se redesenha na hora. */
-.crie{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;background:rgb(9 24 84)}
-.crie-topo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1.6rem clamp(2rem,5vw,6rem);align-items:end;padding:3.2rem var(--borda) 1.8rem}
-.crie h2{font-size:clamp(2.6rem,min(4.6vw,9vh),6.2rem)}
-.crie form{display:grid;gap:.9rem}
-.crie-nome{display:flex;align-items:baseline;gap:.8rem;font-size:1.13rem}
-.crie-nome input{flex:1;min-width:0;padding:.1rem 0 .3rem;border:0;border-bottom:2px solid var(--luz);border-radius:0;background:none;color:var(--luz);font:760 1.7rem/1.2 Mona,sans-serif;font-stretch:85%}
+/* Ateliê: o visitante descreve o negócio e o site se redesenha na hora, no computador e no celular. A sala toma a cor do ramo. */
+@property --sala{syntax:"<color>";inherits:true;initial-value:#3b1410}
+.crie,.servicos{transition:--sala .9s}
+.crie{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.72fr);gap:clamp(2rem,4vw,6rem);align-items:center;min-height:100vh;min-height:100svh;padding:min(4rem,6vh) var(--borda);overflow:clip;background:radial-gradient(ellipse at 72% 46%,#ffffff2b,#0000 62%),linear-gradient(rgb(9 24 84),var(--sala) 14%)}
+.crie h2{font-size:clamp(2.5rem,min(4.3vw,8.8vh),6.4rem)}
+.crie-form{display:grid;gap:min(2rem,3.6vh)}
+.crie-nome span{display:block;padding:0;margin-bottom:.5rem;font-weight:600}
+.crie-nome input{display:block;width:100%;min-height:3.4rem;padding:.4rem 1rem;border:2px solid #fff3e480;border-radius:.6rem;background:#0003;color:var(--luz);font:760 1.6rem/1.2 Mona,sans-serif;font-stretch:85%}
+.crie-nome input::placeholder{color:#fff3e4b0;opacity:1}
 .crie-nome input:focus{outline:0;border-color:var(--brasa)}
-.opcoes{display:flex;flex-wrap:wrap;gap:.45rem}
-.opcoes label{position:relative;cursor:pointer}.opcoes input{position:absolute;opacity:0;inset:0}
-.opcoes span,.surpresa{display:flex;align-items:center;min-height:44px;padding:0 1rem;border-radius:2rem;background:#ffffff1c;font-weight:620;white-space:nowrap}
-.opcoes :checked+span{background:var(--luz);color:#0b1a55}.opcoes :focus-visible+span{outline:3px solid var(--brasa);outline-offset:2px}
-@media(hover:hover){.opcoes span:hover{background:#ffffff38}.opcoes :checked+span:hover{background:var(--luz)}}
-.surpresa{border:0;background:var(--brasa);color:#2a1005;font-weight:720}
-.vitrine{position:relative;height:72vh;height:72svh;min-height:26rem;container-type:size;overflow:hidden;background:#ff6b4a}
-.crie-pe{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;padding:1.4rem var(--borda)}
-.crie-pe p{max-width:44em}.crie-pe .botao{max-width:100%;text-align:center;line-height:1.25;overflow-wrap:anywhere}
+.crie-pe .botao{max-width:100%;text-align:center;line-height:1.25;overflow-wrap:anywhere}.crie-titulo p{margin-top:.9rem;max-width:30em;font-size:1.13rem}
+.telas{position:relative;padding:0 3.2rem 0 0}
+.navegador{overflow:hidden;border-radius:.9rem;box-shadow:0 2.5rem 6rem #0008}
+.navegador-topo{display:flex;align-items:center;gap:.45rem;padding:.6rem .9rem;background:#fff6ee;color:#3a2a20;font-weight:600}
+.navegador-topo i{flex:none;width:.75rem;height:.75rem;border-radius:50%;background:#e2604a}.navegador-topo i:nth-child(2){background:#e9b04a}.navegador-topo i:nth-child(3){background:#6fae6a}
+.navegador-topo button{flex:none;display:grid;place-items:center;width:max(44px,2.6rem);height:max(44px,2.6rem);margin:-.35rem 0;padding:0;border:0;border-radius:50%;background:none}.navegador-topo button:hover{background:#ecdccd}.navegador-topo svg{width:1.6rem;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.navegador-topo :focus-visible{outline-color:#a3401f;outline-offset:-3px}
+.navegador-topo span{flex:1;min-width:0;max-width:26rem;margin-right:auto;margin-left:.7rem;padding:.2rem 1.1rem;border-radius:1rem;background:#ecdccd;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vitrine{position:relative;container-type:size;overflow:hidden}
+.navegador .vitrine{height:min(33.5vw,72vh);height:min(33.5vw,72svh)}
+.trilho{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;user-select:none}.trilho::-webkit-scrollbar{display:none}.trilho.puxando{cursor:grabbing}.trilho:focus-visible{outline-offset:-5px}
+.trilho .vitrine{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+.dica{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.4rem;min-height:2.6rem;padding:.9rem 0 0 .2rem;font-size:1.06rem;font-weight:600}
+.pontos{display:flex;gap:.5rem}.pontos i{width:.6rem;height:.6rem;border-radius:1rem;background:#fff3e459;transition:width .3s,background .3s}.pontos .aqui{width:1.7rem;background:var(--brasa)}
+.aparelho{position:absolute;right:0;bottom:0;width:min(11.5vw,25vh);aspect-ratio:.485;padding:.4rem;border-radius:1.9rem;background:#07060a;box-shadow:0 0 0 1px #ffffff40,0 1.6rem 3.4rem #000a}
+.aparelho .vitrine{height:100%;border-radius:1.55rem}
 
 /* O site de exemplo. --f escuro, --v vivo, --p claro: cada ramo traz os três; cada jeito decide o que faz com eles. */
-.s{position:absolute;inset:0;overflow:hidden;isolation:isolate;font-size:clamp(13px,1.5cqw,24px);line-height:1.4;user-select:none}
+.s{position:absolute;inset:0;overflow:hidden;isolation:isolate;font-size:clamp(11px,1.62cqw,28px);line-height:1.4;user-select:none}
 .s svg{display:block;overflow:visible}.s p,.s ul{margin:0;padding:0;list-style:none}
 .s .bt{display:inline-flex;align-items:center;min-height:2.9em;padding:0 1.4em;font-weight:700;white-space:nowrap}
 .s .mn{display:flex;gap:1.6em;white-space:nowrap}
@@ -35,21 +43,21 @@
 .ousado .fx{position:absolute;left:-2cqw;bottom:0;width:104cqw;display:flex;gap:2em;padding:.65em 0;background:var(--f);color:var(--v);font-weight:800;font-stretch:80%;white-space:nowrap}
 .ousado .fx span{flex:none;animation:passa 16s linear infinite}@keyframes passa{to{transform:translateX(calc(-100% - 2em))}}
 
-/* Elegante: centro, ar e traço fino. */
-.elegante{background:var(--f);color:var(--p);font-family:Bodoni,serif;text-align:center;display:grid;place-items:center}
+/* Elegante: papel claro, traço fino e ar. */
+.elegante{background:var(--p);color:var(--f);font-family:Bodoni,serif;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3cqh;padding:5.6em 0 9cqh}
 .elegante::before{content:"";position:absolute;inset:1.4em;border:1px solid;opacity:.45}
-.elegante .des{position:absolute;top:50%;left:50%;width:min(80cqh,84cqw);transform:translate(-50%,-48%);opacity:.75;-webkit-mask-image:linear-gradient(#000 45%,#0000 66%);mask-image:linear-gradient(#000 45%,#0000 66%)}
-.elegante svg *{fill:var(--f);stroke:var(--v);stroke-width:1.6}
+.elegante .des{flex:1 1 0;min-height:0;aspect-ratio:1;max-width:80cqw}.elegante .des svg{width:100%;height:100%}
+.elegante .des svg *{fill:var(--p);stroke:var(--f);stroke-width:2.4}
 .elegante .mn{position:absolute;top:2.6em;left:0;right:0;justify-content:center;gap:2.6em;font-size:1.05em}
-.elegante .nm{position:relative;max-width:84cqw;margin-inline:auto;font-size:var(--t);line-height:1;text-wrap:balance;letter-spacing:-.02em}
-.elegante .ct{position:relative;padding:3em 0 2em;background:radial-gradient(closest-side,var(--f) 62%,#0000)}.elegante .tx{margin:1em auto 0;max-width:min(24em,72cqw);font-size:1.25em;text-wrap:balance}
-.elegante .bt{margin-top:1.3em;border:1px solid;font-weight:400;font-size:1.1em}
+.elegante .nm{position:relative;max-width:70cqw;margin-inline:auto;font-size:var(--t);line-height:1;text-wrap:balance;letter-spacing:-.02em}
+.elegante .ct{position:relative}.elegante .tx{margin:.7em auto 0;max-width:min(26em,76cqw);font-size:1.25em;text-wrap:balance}
+.elegante .bt{margin-top:1em;border:1px solid;font-weight:400;font-size:1.1em}
 
 /* Divertido: letras soltas e adesivos. */
 .divertido{background:var(--p);color:var(--f);font-family:Fraunces,serif;font-weight:700;display:grid;place-items:center;text-align:center}
-.divertido .bl{position:absolute;left:50%;bottom:-62cqw;width:130cqw;height:90cqw;border-radius:50%;background:var(--v);transform:translateX(-50%)}
+.divertido .bl{position:absolute;left:50%;top:27cqh;bottom:-1px;width:132cqw;border-radius:50% 50% 0 0/42cqw 42cqw 0 0;background:var(--v);transform:translateX(-50%)}
 .divertido .ad{position:absolute;width:min(27cqw,46cqh)}.divertido .ad:nth-of-type(2){left:3cqw;top:8cqh;transform:rotate(-14deg)}.divertido .ad:nth-of-type(3){right:3cqw;bottom:5cqh;width:min(32cqw,58cqh);transform:rotate(10deg)}.divertido .ad:nth-of-type(4){right:7cqw;top:5cqh;width:min(15cqw,25cqh);transform:rotate(18deg)}.divertido .ad:nth-of-type(5){left:8cqw;bottom:7cqh;width:min(17cqw,28cqh);transform:rotate(12deg)}
-.divertido .ct{position:relative;z-index:1}
+.divertido .mn{position:absolute;z-index:1;top:1.5em;left:0;right:0;justify-content:center;gap:2.2em}.divertido .ct{position:relative;z-index:1;margin-top:3cqh}
 .divertido .nm{max-width:60cqw;margin-inline:auto;font-size:var(--t);line-height:.98}
 .divertido .nm span{display:inline-block;white-space:nowrap}.divertido .nm i{display:inline-block;font-style:normal;transform:rotate(var(--r)) translateY(var(--y))}
 .divertido .tx{margin:.9em auto 0;max-width:20em;font-size:1.25em;line-height:1.25}
@@ -64,24 +72,52 @@
 .direto li{display:flex;justify-content:space-between;padding:.6em 0;border-top:1px solid;font-weight:600}
 .direto .pn{position:relative;background:var(--v)}.direto .des{position:absolute;inset:6% 8% 5.4em}.direto .des svg{position:absolute;inset:0;width:100%;height:100%}
 .direto .bt{position:absolute;left:0;right:0;bottom:0;min-height:3.6em;justify-content:space-between;background:var(--f);color:#fff;font-size:1.1em}
+/* No navegador, o desenho principal sai de trás do celular. */
+@media(min-width:901px){.navegador .ousado .des{right:17cqw}.navegador .ousado .tx{width:32cqw}.navegador .divertido .ad:nth-of-type(2){left:4cqw;top:9cqh;width:min(20cqw,33cqh)}.navegador .divertido .ad:nth-of-type(3){right:16cqw;bottom:-6cqh;width:min(27cqw,48cqh)}.navegador .divertido .ad:nth-of-type(4){right:4cqw}.navegador .direto .des{right:31%}}
 @container (max-aspect-ratio:1/1){
-.s{font-size:15px}
+.s{font-size:4.15cqw}
 .ousado .des{width:min(74cqw,46cqh);right:-7cqw;bottom:2cqh}.ousado .tx{bottom:auto;top:var(--fim,40cqh);width:74cqw;font-size:1.25em}.ousado .bt{margin-top:.8em}
-.elegante .mn{gap:1.5em}.elegante .des{width:106cqw}
-.divertido .nm{max-width:90cqw}.divertido .ct{margin-top:-6cqh}.divertido .bl{height:110cqw;bottom:-72cqw}.divertido .ad:nth-of-type(2){width:27cqw;top:3cqh}.divertido .ad:nth-of-type(3){width:44cqw;bottom:2cqh}.divertido .ad:nth-of-type(4){width:21cqw;top:5cqh}.divertido .ad:nth-of-type(5){width:29cqw}
+.elegante{padding-bottom:12cqh}.elegante .mn{gap:1.5em}.elegante .nm{max-width:82cqw}.elegante .des{max-width:74cqw}
+.divertido .mn{display:none}.divertido .nm{max-width:90cqw}.divertido .ct{margin-top:-6cqh}.divertido .bl{width:190cqw;top:24cqh;border-radius:50% 50% 0 0/62cqw 62cqw 0 0}.divertido .ad:nth-of-type(2){width:27cqw;top:3cqh}.divertido .ad:nth-of-type(3){width:44cqw;bottom:2cqh}.divertido .ad:nth-of-type(4){width:21cqw;top:5cqh}.divertido .ad:nth-of-type(5){width:29cqw}
 .direto{grid-template-columns:1fr;grid-template-rows:auto 1fr}.direto .ld{padding:1.1em 5cqw}.direto .pn{order:0}.direto .des{inset:1em 8% 4.6em}.direto .mn{display:none}.direto li{padding:.42em 0}
 }
-/* Lista de serviços: cada palavra numa letra diferente. */
-.servicos{padding:4.5rem var(--borda) 3rem;background:rgb(9 24 84)}.servicos h2{font-size:clamp(2.2rem,3.4vw,4.4rem)}
-.servicos ul{margin:1.8rem 0 0;padding:0;list-style:none}
-.servicos a{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:.4rem 2rem;margin:0 calc(var(--borda)*-1);padding:1.1rem var(--borda);border-top:1px solid #fff3e440;text-decoration:none;transition:background .25s,color .25s}
-.servicos h3{font-size:clamp(3.4rem,8.4vw,10rem);line-height:1.02;letter-spacing:-.03em}
-.servicos p{max-width:26em;font-size:1.2rem}.servicos p b{display:block;margin-top:.4rem;text-decoration:underline;text-underline-offset:.22em}
-.s-site h3{font-family:Bodoni,serif;font-weight:400}.s-sistema h3{font-family:Grotesk,sans-serif}.s-app h3{font-family:Fraunces,serif}
-@media(hover:hover){.s-site a:hover{background:#ff8fc1;color:#123f2c}.s-sistema a:hover{background:#ffc929;color:#3b1c78}.s-app a:hover{background:#ff6b4a;color:#3b1410}}
-@media(max-width:900px){.crie-topo{grid-template-columns:minmax(0,1fr);padding-top:3rem;gap:1.2rem}.crie h2{font-size:clamp(2.5rem,11.5vw,5rem)}
-.crie-nome{display:block}.crie-nome input{display:block;width:100%}
-.opcoes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--borda)*-1);padding:4px var(--borda)}.opcoes>*{flex:none}
-.vitrine{height:min(140vw,72svh);min-height:30rem}.crie-pe .botao{width:100%}
-.servicos a{grid-template-columns:minmax(0,1fr);padding-block:1.3rem}.servicos h3{font-size:clamp(3.2rem,17vw,8rem)}}
+/* Quase quadrado: é a janela do site no celular do visitante. */
+@container (min-aspect-ratio:7/10) and (max-aspect-ratio:1/1){
+.s{font-size:3.8cqw}.ousado .nm{top:3cqh}
+.elegante{padding:2.6em 0 2.8em;gap:.6em}.elegante .mn{display:none}.elegante .tx{margin-top:.4em;font-size:1.15em}.elegante .bt{margin-top:.7em;min-height:2.5em}
+.divertido{display:flex;flex-direction:column;align-items:center;gap:.4em;padding:1em 0 1.3em}.divertido .ct{order:1;margin:0}.divertido .bl{top:34cqh}
+.divertido .nm{font-size:calc(var(--t)*.74)}.divertido .tx{margin-top:.4em;font-size:1.12em}.divertido .bt{margin-top:.7em;min-height:2.6em}
+.divertido .ad:nth-of-type(3){position:relative;inset:auto;flex:1 1 0;min-height:0;width:auto;aspect-ratio:1;transform:rotate(-5deg)}.divertido .ad:nth-of-type(3) svg{width:100%;height:100%}
+.divertido .ad:nth-of-type(2){top:5cqh;left:6cqw;width:19cqw}.divertido .ad:nth-of-type(4){display:none}.divertido .ad:nth-of-type(5){left:auto;right:6cqw;bottom:auto;top:7cqh;width:16cqw}
+.direto .cb,.direto li:last-child{display:none}.direto .ld{gap:.7em}.direto .tx{margin-top:.4em}.direto .bt{min-height:2.9em}.direto .des{inset:.7em 8% 3.7em}
+}
+/* Serviços: três salas lado a lado, cada uma com a sua cor e um trabalho de verdade. */
+.servicos{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;padding-top:min(4.5rem,8vh);background:var(--sala)}
+.servicos h2{padding:0 var(--borda) min(2.6rem,5vh);font-size:clamp(2.5rem,min(4.4vw,9vh),6.2rem)}
+.servicos ul{flex:1;display:flex;margin:0;padding:0;list-style:none}
+.servicos li{flex:1 1 0;min-width:0;display:flex;transition:flex-grow .6s cubic-bezier(.3,.9,.3,1)}
+.servicos a{position:relative;isolation:isolate;flex:1;min-width:0;overflow:hidden;min-height:min(38rem,70vh);padding:min(2.6rem,5vh) clamp(1.4rem,2.4vw,3.4rem);text-decoration:none}
+.servicos li:first-child a{padding-left:var(--borda)}
+.servicos a:focus-visible{outline-offset:-6px}
+.servicos h3{font-size:clamp(2.8rem,min(4.8vw,10vh),6.8rem);font-weight:820;font-stretch:75%;letter-spacing:-.022em;line-height:.96}
+.servicos p{width:min(19em,100%);margin-top:.9rem;min-height:4.35em;font-size:1.13rem;line-height:1.45}
+.servicos b{display:inline-block;margin-top:.8rem;font-weight:700;text-decoration:underline;text-underline-offset:.22em}
+.servicos img{position:absolute;z-index:-1;max-width:none;transition:transform .6s cubic-bezier(.3,.9,.3,1)}
+.s-site a{background:#0d3a36}.s-sistema a{background:#1c49d6}.s-app a{background:radial-gradient(circle at 56% 74%,#a04dff,#0000 62%),#43208a}
+.s-site img{right:0;bottom:0;width:auto;height:66%;-webkit-mask-image:linear-gradient(#0000,#000 16%);mask-image:linear-gradient(#0000,#000 16%)}
+.s-sistema img{left:clamp(1.4rem,2.4vw,3.4rem);bottom:-4%;width:auto;height:58%;border:.5rem solid #0a0f1f;border-radius:1.1rem;box-shadow:0 2rem 4rem #0415}
+.s-app img{left:50%;bottom:-14%;width:auto;height:72%;border:.5rem solid #0a0612;border-radius:2.4rem;box-shadow:0 2rem 5rem #1a0540cc;transform:translateX(-50%) rotate(7deg)}
+@media(hover:hover) and (min-width:901px){.servicos li:is(:hover,:focus-within){flex-grow:1.35}.servicos a:hover b{color:var(--brasa)}.s-sistema a:hover img{transform:translateY(-4%)}.s-app a:hover img{transform:translate(-50%,-5%) rotate(3deg)}}
+@media(max-width:900px){
+.crie{grid-template-columns:minmax(0,1fr);gap:1.1rem;padding-block:3rem}.crie h2{font-size:clamp(2.2rem,10vw,5rem)}.crie-nome span{margin-bottom:.3rem}.dica{justify-content:space-between;padding-top:.7rem;min-height:0;font-size:1rem;gap:.5rem}.pontos{gap:.35rem}.crie-form{display:contents}
+.crie-pe{order:1}.crie-pe .botao{width:100%}
+/* No celular o site vem antes do nome: quem digita vê o resultado na mesma tela. */
+.crie-titulo{order:-2}.telas{order:-1}.navegador{box-shadow:0 .8rem 2rem #0006}.crie-nome{position:relative}.navegador-topo{padding-right:.3rem;gap:.1rem}.navegador-topo i{display:none}.navegador-topo span{max-width:none;margin:0 .4rem 0 0}
+.telas{padding:0}.aparelho{display:none}.navegador .vitrine{height:min(max(100vw - 2*var(--borda) + 4px,42vh),72vh);height:min(max(100vw - 2*var(--borda) + 4px,42svh),72svh);min-height:17rem}
+.servicos{min-height:0;padding-top:3.6rem}.servicos ul{flex-direction:column}.servicos li{flex:none}.servicos a,.servicos li:first-child a{min-height:min(36rem,132vw);padding:2.2rem var(--borda)}.servicos h3{font-size:clamp(3.2rem,15vw,6.5rem)}.servicos p{width:min(22em,100%);min-height:0}
+.s-site img{height:62%}.s-sistema img{left:var(--borda);height:52%}.s-app img{height:74%;bottom:-26%}}
+/* Notebook baixo: tudo continua numa tela só. */
+@media(min-width:901px) and (max-height:780px){.crie{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);padding-block:1rem}.crie h2{font-size:clamp(2.1rem,8vh,3.6rem)}.crie-form{gap:1.2rem}.dica{padding-top:.6rem;min-height:0}.navegador .vitrine{height:min(36vw,72vh)}.s-site img{height:57%}.s-sistema img{height:53%}.s-app img{height:62%}}
+/* Nome comprido quebra a linha antes de passar por baixo do celular ao lado. */
+@media(min-width:901px){.navegador .elegante .nm{max-width:62cqw}}
 @media(prefers-reduced-motion:reduce){.ousado .fx span{animation:none}}
