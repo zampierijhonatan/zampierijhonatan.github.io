@@ -169,6 +169,44 @@ body.plato main>section.capa{grid-template-columns:minmax(0,1fr);padding-block:2
 .conta dl{grid-template-columns:1fr 1fr}
 }
 body.vitrine main>.vizinhas{background:#3f1a0e}body.festa main>.vizinhas{background:#5a153d}body.plato main>.vizinhas{background:#0d2b99}
+/* Guarita: projeto próprio, no verde do sistema */
+body.guarda{--base:#0a4636;--halo:#1f9e72;--acento:#ffd257}
+body.guarda main>section.capa{grid-template-columns:.62fr 1fr;gap:4%;padding-block:3rem;background:var(--base);position:relative;isolation:isolate;overflow:hidden}
+.guarda .exemplo:before{content:"";position:absolute;z-index:-1;inset:-35% -45%;background:radial-gradient(closest-side,var(--halo),transparent)}
+.guarda .capa h1{font-size:clamp(2.7rem,4.3vw,4.3rem)}
+body.guarda main>section.projeto,body.guarda main>.combina,body.guarda main>#orcamento{background:#0b5441}
+body.guarda main>.etapas{background:#0e6a50}
+body.guarda main>.combina+.combina,body.guarda main>.vizinhas{background:#094737}
+body.guarda main>.faq,body.guarda>footer{background:#073b2d}
+.guarda .etapas li:before,.guarda main .rotulo{color:var(--acento)}
+.guarda .exemplo{grid-template-columns:minmax(0,1fr)}
+.guarda .moldura{background:#05261c;box-shadow:0 2rem 4rem #03211880}
+.guarda .telas picture{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;pointer-events:none}
+.guarda .telas img{display:block;object-position:0 0}
+.guarda .abas{background:#05261c}.guarda .exemplo .abas button[aria-pressed=true]{color:#073b2d}
+.ronda{max-width:34rem;margin-top:1.6rem;padding:.7rem .7rem 1.1rem;border-radius:1.4rem;background:#f3f8f5;color:#0b2e24}
+.bairro{position:relative;border-radius:1rem;background:#d9e5de;overflow:hidden;cursor:pointer}
+.bairro>svg{display:block;width:100%;height:auto}
+.bairro .rua{fill:none;stroke:#fff;stroke-width:17}
+.bairro .casa{fill:#aebfb6}
+.bairro .caminho{fill:none;stroke:#2563eb;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.bairro #fio{stroke:#c81e1e;stroke-width:3;stroke-dasharray:5 4;opacity:0}
+.bairro .alvo{fill:#2563eb}.bairro .porta{fill:#ffd257}
+.bairro text{font:700 11px Mona,sans-serif;text-anchor:middle;fill:#0b2e24}.bairro .alvo+text{font-size:14px;fill:#fff}
+#moto{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;padding:11px;border:0;border-radius:50%;background:radial-gradient(circle,#2563eb 19px,#2563eb40 20px);touch-action:none;cursor:grab}
+#moto.presa{cursor:grabbing}#moto:focus-visible{outline:3px solid #0b2e24;outline-offset:1px}
+#moto svg{display:block;width:100%;padding:5px;fill:#fff}
+[data-estado=fora] #moto{background:radial-gradient(circle,#c81e1e 19px,#c81e1e40 20px)}[data-estado=fora] #fio{opacity:1}
+[data-estado=chegou] #moto{background:radial-gradient(circle,#0c7a4d 19px,#0c7a4d40 20px)}[data-estado=chegou] .alvo{fill:#0c7a4d}
+.ronda output{display:block;min-width:0;margin:.7rem 0 .8rem;padding:.7rem 1rem;border-radius:1rem;background:#dceafe;color:#123a8c;text-align:left;font:inherit;line-height:1.4}
+.ronda output strong{display:block;font-size:1.15rem}
+[data-estado=fora]+output{background:#fbdada;color:#8c1414}[data-estado=chegou]+output{background:#d3f2e0;color:#0a5636}
+.ronda>small{display:block;padding:0 .4rem;font-size:.84rem;line-height:1.45;color:#3d5c50}
+@media(max-width:780px){
+body.guarda main>section.capa{grid-template-columns:minmax(0,1fr);padding-block:2rem 3rem;gap:2rem}
+.guarda .capa h1{font-size:clamp(2.55rem,10vw,4rem)}
+.guarda .telas img{aspect-ratio:1000/1020;object-position:0 0}
+}
 /* Apotraining: projeto próprio, no roxo do app */
 body.apo{--base:#2a1260;--halo:#8b3ff0;--acento:#dcc2ff}
 body.apo main>section.capa{grid-template-columns:.62fr 1fr;gap:5%;padding-block:3rem;background:var(--base);position:relative;isolation:isolate;overflow:hidden}

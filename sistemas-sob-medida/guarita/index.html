@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guarita: o sistema de entregas para condomínios que eu criei | Jhonatan Zampieri</title>
+<meta name="description" content="Veja por dentro a Guarita, o sistema que eu criei para condomínios: o morador autoriza pelo celular e a portaria acompanha a entrega no mapa.">
+<link rel="canonical" href="https://jhonatanzampieri.com.br/sistemas-sob-medida/guarita/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Guarita: o sistema de entregas para condomínios que eu criei | Jhonatan Zampieri">
+<meta property="og:description" content="Veja por dentro a Guarita, o sistema que eu criei para condomínios: o morador autoriza pelo celular e a portaria acompanha a entrega no mapa.">
+<meta property="og:url" content="https://jhonatanzampieri.com.br/sistemas-sob-medida/guarita/">
+<meta property="og:image" content="https://jhonatanzampieri.com.br/img/og-guarita.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Criei um sistema que cuida de quem entra no condomínio.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="apple-touch-icon" href="../../icone-180.png">
+<link rel="preload" href="../../fontes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../servicos.css?v=2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Guarita: o sistema de entregas para condomínios que eu criei","url":"https://jhonatanzampieri.com.br/sistemas-sob-medida/guarita/","description":"Veja por dentro a Guarita, o sistema que eu criei para condomínios: o morador autoriza pelo celular e a portaria acompanha a entrega no mapa.","areaServed":"Brasil","provider":{"@type":"Person","name":"Jhonatan Zampieri","url":"https://jhonatanzampieri.com.br/","@id":"https://jhonatanzampieri.com.br/#jhonatan"}}</script>
+<script defer src="../../servicos.js"></script>
+<link rel="stylesheet" href="../../especialidades.css?v=5">
+<script defer src="../../especialidades.js"></script>
+<script type="module" src="../../guarita.js?v=1"></script>
+</head>
+<body class="guarda" data-service="sistema">
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header><a class="marca" href="../../"><svg viewBox="9 8.5 46.5 47" aria-hidden="true"><path d="M19 9h9.5v35A11 11 0 0 1 17.5 55H9.5v-9.5h6A3.5 3.5 0 0 0 19 42zM33 9h22v10L43.8 45.5H55V55H33V45L44.2 18.5H33z"/></svg>Jhonatan Zampieri</a><nav aria-label="Serviços"><a href="../../criacao-de-sites/" >Sites</a><a href="../../sistemas-sob-medida/" aria-current="location">Sistemas</a><a href="../../desenvolvimento-de-aplicativos/" >Aplicativos</a></nav><a class="botao" data-zap href="https://wa.me/5519994893504?text=Oi%2C%20Jhonatan!%20Quero%20conversar%20sobre%20um%20sistema%20sob%20medida%2C%20depois%20de%20ver%20a%20Guarita.">WhatsApp ↗</a></header>
+<main id="conteudo">
+<section class="capa">
+<div><p class="rotulo">Projeto próprio · Guarita</p><h1>Criei um sistema que cuida de quem entra no condomínio.</h1><p>O morador autoriza pelo celular e a portaria acompanha o entregador no mapa até a saída. Eu fiz a Guarita sozinho e ela está em teste. As telas são reais, com pessoas e casas inventadas.</p>
+<a href="#orcamento" class="botao">Orçamento pelo WhatsApp ↓</a></div>
+<div class="exemplo"><div class="moldura"><div class="telas" id="telas" tabindex="0" role="group" aria-label="Telas da Guarita. Arraste para o lado para ver as outras."><picture><source media="(max-width:780px)" srcset="../../img/guarita-pedido-m.webp" width="1000" height="1020"><img src="../../img/guarita-pedido.webp" width="1600" height="1000" alt="Tela da portaria com o mapa do condomínio, a casa 12 em amarelo e o pedido enviado ao morador" fetchpriority="high"></picture><picture><source media="(max-width:780px)" srcset="../../img/guarita-morador-m.webp" width="1000" height="1020"><img src="../../img/guarita-morador.webp" width="1600" height="1000" alt="Tela do celular do morador com os dados do entregador e os botões para autorizar ou recusar a entrada" fetchpriority="low"></picture><picture><source media="(max-width:780px)" srcset="../../img/guarita-rota-m.webp" width="1000" height="1020"><img src="../../img/guarita-rota.webp" width="1600" height="1000" alt="Mapa com o caminho até a casa 12 em azul e o entregador em vermelho, com o aviso de fora da rota autorizada" fetchpriority="low"></picture><picture><source media="(max-width:780px)" srcset="../../img/guarita-historico-m.webp" width="1000" height="1020"><img src="../../img/guarita-historico.webp" width="1600" height="1000" alt="Histórico de uma entrega com a hora de entrada, a saída da rota, a parada na casa e a saída do condomínio" fetchpriority="low"></picture></div></div>
+<div class="abas" role="group" aria-label="Escolher a tela"><button type="button" data-legenda="A portaria registra quem chegou e avisa a casa certa." aria-pressed="true">Pedido</button><button type="button" data-legenda="O morador vê quem é e responde com um toque." aria-pressed="false">Morador</button><button type="button" data-legenda="Se o entregador sai do caminho, a portaria recebe o aviso." aria-pressed="false">Rota</button><button type="button" data-legenda="Cada entrada fica guardada, com o trajeto e os horários." aria-pressed="false">Histórico</button></div>
+<p class="legenda" id="legenda" aria-live="polite">A portaria registra quem chegou e avisa a casa certa.</p></div>
+</section>
+<section class="projeto"><div><p class="rotulo">O que deu mais trabalho</p><h2>Um ponto no mapa não diz se está tudo bem.</h2></div>
+<div><p>O porteiro não pode passar o dia olhando para a tela. Por isso, a Guarita conhece o caminho até a casa liberada e compara com o lugar em que o entregador está. Como o sinal do GPS erra alguns metros, ela também precisa saber quando não avisar. Arraste o entregador e veja.</p><div class="ronda"><div class="bairro" id="bairro" data-estado="rota"><svg viewBox="0 0 340 220" aria-hidden="true"><path class="rua" d="M170 220V26M14 40H326M14 100H326M14 160H326"/><rect class="casa" x="13" y="11" width="18" height="14" rx="3"/><rect class="casa" x="13" y="55" width="18" height="14" rx="3"/><rect class="casa" x="43" y="11" width="18" height="14" rx="3"/><rect class="casa" x="43" y="55" width="18" height="14" rx="3"/><rect class="casa" x="73" y="11" width="18" height="14" rx="3"/><rect class="casa" x="73" y="55" width="18" height="14" rx="3"/><rect class="casa" x="103" y="11" width="18" height="14" rx="3"/><rect class="casa" x="103" y="55" width="18" height="14" rx="3"/><rect class="casa" x="133" y="11" width="18" height="14" rx="3"/><rect class="casa" x="133" y="55" width="18" height="14" rx="3"/><rect class="casa" x="189" y="11" width="18" height="14" rx="3"/><rect class="casa" x="189" y="55" width="18" height="14" rx="3"/><rect class="casa" x="219" y="11" width="18" height="14" rx="3"/><rect class="casa" x="219" y="55" width="18" height="14" rx="3"/><rect class="casa" x="249" y="11" width="18" height="14" rx="3"/><rect class="casa" x="249" y="55" width="18" height="14" rx="3"/><rect class="casa" x="279" y="11" width="18" height="14" rx="3"/><rect class="casa" x="279" y="55" width="18" height="14" rx="3"/><rect class="casa" x="309" y="11" width="18" height="14" rx="3"/><rect class="casa" x="309" y="55" width="18" height="14" rx="3"/><rect class="casa" x="13" y="71" width="18" height="14" rx="3"/><rect class="casa" x="13" y="115" width="18" height="14" rx="3"/><rect class="casa" x="43" y="71" width="18" height="14" rx="3"/><rect class="casa" x="43" y="115" width="18" height="14" rx="3"/><rect class="casa" x="73" y="71" width="18" height="14" rx="3"/><rect class="casa" x="73" y="115" width="18" height="14" rx="3"/><rect class="casa" x="103" y="71" width="18" height="14" rx="3"/><rect class="casa" x="103" y="115" width="18" height="14" rx="3"/><rect class="casa" x="133" y="71" width="18" height="14" rx="3"/><rect class="casa" x="133" y="115" width="18" height="14" rx="3"/><rect class="casa" x="189" y="71" width="18" height="14" rx="3"/><rect class="casa" x="189" y="115" width="18" height="14" rx="3"/><rect class="casa" x="219" y="71" width="18" height="14" rx="3"/><rect class="casa" x="219" y="115" width="18" height="14" rx="3"/><rect class="casa" x="249" y="71" width="18" height="14" rx="3"/><rect class="casa" x="249" y="115" width="18" height="14" rx="3"/><rect class="casa" x="279" y="115" width="18" height="14" rx="3"/><rect class="casa" x="309" y="71" width="18" height="14" rx="3"/><rect class="casa" x="309" y="115" width="18" height="14" rx="3"/><rect class="casa" x="13" y="131" width="18" height="14" rx="3"/><rect class="casa" x="13" y="175" width="18" height="14" rx="3"/><rect class="casa" x="43" y="131" width="18" height="14" rx="3"/><rect class="casa" x="43" y="175" width="18" height="14" rx="3"/><rect class="casa" x="73" y="131" width="18" height="14" rx="3"/><rect class="casa" x="73" y="175" width="18" height="14" rx="3"/><rect class="casa" x="103" y="131" width="18" height="14" rx="3"/><rect class="casa" x="103" y="175" width="18" height="14" rx="3"/><rect class="casa" x="133" y="131" width="18" height="14" rx="3"/><rect class="casa" x="133" y="175" width="18" height="14" rx="3"/><rect class="casa" x="189" y="131" width="18" height="14" rx="3"/><rect class="casa" x="189" y="175" width="18" height="14" rx="3"/><rect class="casa" x="219" y="131" width="18" height="14" rx="3"/><rect class="casa" x="219" y="175" width="18" height="14" rx="3"/><rect class="casa" x="249" y="131" width="18" height="14" rx="3"/><rect class="casa" x="249" y="175" width="18" height="14" rx="3"/><rect class="casa" x="279" y="131" width="18" height="14" rx="3"/><rect class="casa" x="279" y="175" width="18" height="14" rx="3"/><rect class="casa" x="309" y="131" width="18" height="14" rx="3"/><rect class="casa" x="309" y="175" width="18" height="14" rx="3"/><path class="caminho" d="M170 206V100H285"/><line id="fio" x1="170" y1="180" x2="170" y2="180"/><rect class="alvo" x="274" y="66" width="28" height="22" rx="5"/><text x="288" y="81.500">12</text><rect class="porta" x="137" y="204" width="66" height="16" rx="5"/><text x="170" y="215.500">Portaria</text></svg>
+<button type="button" id="moto" aria-label="Entregador. Arraste ou use as setas do teclado para mover" aria-describedby="aviso-rota"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 20 21 12 17 4 21Z"/></svg></button></div>
+<output id="aviso-rota"><strong>Tudo certo</strong>Faltam 195 m até a casa 12.</output><small>Exemplo simplificado. No sistema, o aviso só aparece se o entregador passar de 25 metros do caminho por 20 segundos.</small></div><a class="teste" href="../">Ver sistemas sob medida →</a></div></section>
+<section class="etapas"><div><p class="rotulo">Como funciona</p><h2>Da portaria à casa, e de volta</h2></div>
+<ol><li><h3>A portaria registra</h3><p>O porteiro digita o número da casa ou toca nela no mapa. O pedido vai para o morador daquela casa.</p></li>
+<li><h3>O morador decide</h3><p>Ele abre um link no celular, vê quem chegou e autoriza ou recusa. Não precisa instalar nada.</p></li>
+<li><h3>O entregador entra com um mini GPS</h3><p>A portaria vê no mapa o caminho combinado e onde ele está. Um desvio ou uma parada longa vira aviso.</p></li>
+<li><h3>Tudo fica guardado</h3><p>Na saída, ele devolve o aparelho. O trajeto, os horários e quem autorizou ficam no histórico.</p></li></ol></section>
+<section class="combina"><div><p class="rotulo">Quem fez</p><h2>O que é meu neste projeto</h2></div>
+<div><dl><dt>A ideia</dt><dd>Vi de perto a dificuldade de uma portaria saber por onde anda quem entrou.</dd>
+<dt>O visual</dt><dd>Desenhei as telas e o mapa em 3D do condomínio.</dd>
+<dt>A programação</dt><dd>Programei o sistema inteiro, do pedido ao morador até os avisos de rota.</dd></dl></div></section>
+<section class="combina"><div><p class="rotulo">No seu projeto</p><h2>O que eu levo da Guarita para o seu sistema</h2></div>
+<div><dl><dt>O sistema avisa, a pessoa decide</dt><dd>Quem trabalha não precisa vigiar uma tela. Defino com você o que merece um aviso e o que pode esperar.</dd>
+<dt>Cada um usa o que já tem</dt><dd>A equipe abre no computador. O cliente responde pelo celular, em um link.</dd>
+<dt>As cores querem dizer sempre a mesma coisa</dt><dd>Amarelo espera, verde está liberado, vermelho pede atenção. Isso ajuda quem está com pressa.</dd></dl><a class="teste" href="#orcamento">Contar o que eu preciso ↓</a></div></section>
+<section id="orcamento"><div><p class="rotulo">Orçamento</p><h2>O que você quer acompanhar?</h2><p>Atendo todo o Brasil. A opção escolhida prepara uma mensagem para você revisar e me enviar pelo WhatsApp. Eu respondo pessoalmente e preparo sua proposta.</p></div>
+<div><fieldset class="escolha"><legend>Qual assunto quer tratar comigo?</legend>
+<label><input type="radio" name="quero" data-info="Me conte quem entra, quem autoriza e onde isso é anotado hoje. Eu digo por onde começaria." value="https://wa.me/5519994893504?text=Oi%2C%20Jhonatan!%20Quero%20conversar%20sobre%20um%20sistema%20para%20controlar%20a%20entrada%20de%20pessoas." checked>Entrada de pessoas</label>
+<label><input type="radio" name="quero" data-info="Me conte o que você precisa saber durante o trajeto e quem recebe os avisos." value="https://wa.me/5519994893504?text=Oi%2C%20Jhonatan!%20Quero%20conversar%20sobre%20um%20sistema%20para%20acompanhar%20entregas%20ou%20equipe%20na%20rua." >Entregas ou equipe na rua</label>
+<label><input type="radio" name="quero" data-info="Mostro a Guarita funcionando e vemos se ela atende a sua portaria ou se você precisa de algo sob medida." value="https://wa.me/5519994893504?text=Oi%2C%20Jhonatan!%20Quero%20conversar%20sobre%20a%20Guarita%20para%20o%20meu%20condom%C3%ADnio." >Tenho um condomínio</label>
+</fieldset><p id="explicacao" aria-live="polite">Me conte quem entra, quem autoriza e onde isso é anotado hoje. Eu digo por onde começaria.</p><a id="zap-final" class="botao" href="https://wa.me/5519994893504?text=Oi%2C%20Jhonatan!%20Quero%20conversar%20sobre%20um%20sistema%20para%20controlar%20a%20entrada%20de%20pessoas.">Pedir orçamento no WhatsApp ↗</a></div></section>
+<section class="faq"><h2>Perguntas frequentes</h2><div><details><summary>A Guarita já funciona em algum condomínio?</summary><p>Ela está em teste. Por isso eu mostro o sistema com dados de demonstração.</p></details>
+<details><summary>Posso ver o sistema funcionando?</summary><p>Pode. Eu mostro em uma conversa, com um condomínio de exemplo e uma entrega do começo ao fim.</p></details>
+<details><summary>As pessoas e as casas das telas existem?</summary><p>Não. O condomínio, os nomes, as placas e os horários foram inventados para a demonstração.</p></details>
+<details><summary>O morador precisa instalar um aplicativo?</summary><p>Não. Ele recebe um link, vê quem chegou e responde pelo navegador do celular.</p></details>
+<details><summary>Você faz um sistema com mapa para outro tipo de negócio?</summary><p>Faço. Entregas próprias, visitas técnicas e equipes externas também precisam de caminho, horário e aviso. O sistema parte da sua rotina.</p></details>
+<details><summary>Quanto custa um sistema assim?</summary><p>Depende de quem vai usar, dos avisos e dos aparelhos ligados a ele. Você recebe a proposta, com valor e prazo, antes de eu começar.</p></details></div></section>
+<section class="vizinhas"><h2>Veja também</h2>
+<ul><li><a href="../../sistemas-sob-medida/plato/"><img src="../../img/og-plato.jpg" alt="" width="1200" height="630" loading="lazy"><span><strong>Platô, por dentro</strong>O sistema para restaurantes que eu programei.</span></a></li>
+<li><a href="../../desenvolvimento-de-aplicativos/apotraining/"><img src="../../img/og-apotraining.jpg" alt="" width="1200" height="630" loading="lazy"><span><strong>Apotraining, por dentro</strong>O app de treino que eu criei e uso.</span></a></li></ul></section>
+</main>
+<footer><a href="../../">← Portfólio de Jhonatan Zampieri</a><nav aria-label="Outros serviços"><a href="../../criacao-de-sites/" >Sites</a><a href="../../sistemas-sob-medida/" aria-current="page">Sistemas</a><a href="../../desenvolvimento-de-aplicativos/" >Aplicativos</a></nav><a data-zap href="https://wa.me/5519994893504?text=Oi%2C%20Jhonatan!%20Quero%20conversar%20sobre%20um%20sistema%20sob%20medida%2C%20depois%20de%20ver%20a%20Guarita.">WhatsApp ↗</a><button id="privacidade" type="button">Cookies</button></footer>
+<style>
+#privacidade{background:none;border:0;text-decoration:underline;padding:.4rem;font:inherit}
+#metricas{--alto:2.75rem;position:fixed;inset:auto 0 0;z-index:9999;display:flex;align-items:center;justify-content:center;gap:.4rem 1.2rem;min-height:var(--alto);padding:0 var(--borda) env(safe-area-inset-bottom);background:#071d1b;color:#fff3e4;font:.94rem/1.3 Mona,sans-serif;box-sizing:border-box}
+#metricas[hidden]{display:none}
+#metricas p{margin:0;white-space:nowrap}
+#metricas .curto{display:none}
+#metricas div{display:flex;gap:.3rem}
+#metricas button{min-height:var(--alto);padding:0 .7rem;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:.22em;cursor:pointer}
+/* Com a faixa na tela, os textos do filme e o rodapé sobem o que ela ocupa. */
+html:has(#metricas:not([hidden])) .viva .fala{bottom:calc(2.75rem + 1.1rem + env(safe-area-inset-bottom))}
+html:has(#metricas:not([hidden])) footer{padding-bottom:4.6rem}
+@media(max-width:999px){#metricas{justify-content:space-between;gap:.4rem;font-size:14px}#metricas:not(.completo) .longo{display:none}#metricas:not(.completo) .curto{display:inline}#metricas.completo{flex-wrap:wrap;padding-top:.7rem}#metricas.completo p{white-space:normal}#metricas div{margin-right:-.7rem}#metricas.completo div{margin:0 -.7rem}html:has(#metricas.completo:not([hidden])) footer{padding-bottom:8rem}}
+@media(max-width:389px){#metricas:not(.completo){font-size:13px}#metricas:not(.completo) button{padding:0 .5rem}#metricas:not(.completo) div{gap:0;margin-right:-.5rem}}
+@media(prefers-reduced-motion:no-preference){.viva .fala{transition:bottom .3s}}
+@media(max-height:480px){#metricas{--alto:2rem}html:has(#metricas:not([hidden])) .viva .fala{bottom:2.3rem}}
+</style>
+<aside id="metricas" hidden aria-label="Preferências de cookies">
+  <p><span class="longo">Posso usar cookies do Google Analytics para medir visitas, serviços de interesse e cliques no WhatsApp?</span><span class="curto">Cookies do Google Analytics?</span></p>
+  <div><button type="button" value="no">Recusar</button><button type="button" value="yes">Aceitar</button></div>
+</aside>
+
+</body></html>

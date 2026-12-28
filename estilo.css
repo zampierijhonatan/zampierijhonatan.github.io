@@ -67,7 +67,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--brasa);curs
 .outros,.como,.sobre,.final,footer{position:relative;padding:9rem var(--borda) 0}
 .outros,.guarita{padding-inline:var(--borda);position:relative;display:grid;align-items:center;column-gap:clamp(2.5rem,7vw,9rem)}
 .outros,.guarita{min-height:100vh;min-height:100svh}.outros{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);padding-block:7rem;background:linear-gradient(#2a1458,#2b1260 72%,#1c1246)}
-.outros h2,.guarita h2{font-size:clamp(2.5rem,min(3.9vw,8.4vh),5.4rem)}.outros-texto>p,.guarita-texto p{margin-top:1.2rem;max-width:29em;font-size:1.2rem;color:#e4dcf5}.outros a{display:inline-block;margin-top:1.2rem;padding:.6rem 0;font-weight:700}
+.outros h2,.guarita h2{font-size:clamp(2.5rem,min(3.9vw,8.4vh),5.4rem)}.outros-texto>p,.guarita-texto p{margin-top:1.2rem;max-width:29em;font-size:1.2rem;color:#e4dcf5}.saiba{display:flex;flex-wrap:wrap;column-gap:1.8rem}.saiba a{display:inline-block;padding:.6rem 0;font-weight:700;color:#fff}
 .app{justify-self:center;width:min(29rem,100%);padding:1.6rem 1.1rem 1.2rem;border-radius:2.6rem;background:linear-gradient(#1b0f38,#110b20);box-shadow:0 0 0 .5rem #050203,0 0 0 .62rem #ffffff2e,0 0 10rem #7a3cff66}
 .app-topo{padding:.4rem .5rem 1.2rem}.app-topo strong{display:block;font-size:2rem;font-weight:800;letter-spacing:-.04em;line-height:1.2}.app-topo span{color:#b9acd8}
 .exercicio{padding:1.1rem .9rem .9rem;border-radius:1.3rem;background:#1a1330;box-shadow:inset .3rem 0 #a24bff}.exercicio h3{font-size:1.25rem;font-weight:750;padding-left:.3rem}
@@ -139,3 +139,4 @@ html{--sai:-28%;--entra:100%}html.sobe{--sai:28%;--entra:-100%}
 /* Os três passos com as legendas na mesma tela. */
 .como{padding-block:min(5rem,9vh) min(4.5rem,8vh)}.como ol{margin-top:min(2.4rem,4.5vh)}.cena-passo{height:min(27vw,48vh)}
 }
+@media(min-width:901px) and (max-height:720px){.guarita{row-gap:.8rem}.guarita h2{font-size:clamp(2rem,min(3.9vw,6.9vh),5.4rem)}.guarita-texto p{margin-top:.6rem}.guarita-texto .saiba{margin-top:.1rem}}
