@@ -120,3 +120,51 @@ body.festa main>section.capa{grid-template-columns:minmax(0,1fr);padding-block:1
 .festa .exemplo:before{inset:-12% -45%}
 .festa .giro{width:min(100%,460px)}
 }
+
+/* Platô: projeto próprio, nas cores dela */
+body.plato{--base:#0b2283;--halo:#2f68ff;--acento:#c6ff8c}
+body.plato main>section.capa{grid-template-columns:.62fr 1fr;gap:4%;padding-block:3rem;background:var(--base);position:relative;isolation:isolate;overflow:hidden}
+.plato .exemplo:before{content:"";position:absolute;z-index:-1;inset:-35% -45%;background:radial-gradient(closest-side,var(--halo),transparent)}
+.plato .capa h1{font-size:clamp(2.8rem,4.6vw,5.9rem)}
+body.plato main>section.projeto{background:#1238b4}
+body.plato main>.etapas{background:#1a48d6}
+body.plato main>.combina{background:#1238b4}
+body.plato main>.combina+.combina{background:#0d2b99}
+body.plato main>#orcamento{background:#1238b4}
+body.plato main>.faq,body.plato>footer{background:#091c6b}
+.plato .etapas li:before,.plato main .rotulo{color:var(--acento)}
+.plato .exemplo{grid-template-columns:minmax(0,1fr)}
+.moldura{width:100%;padding:.55rem;border-radius:1.5rem;background:#060d2b;box-shadow:0 2rem 4rem #03093a80}
+.telas{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:1rem;cursor:grab;user-select:none}
+.telas::-webkit-scrollbar{display:none}
+.telas.presa{scroll-snap-type:none;cursor:grabbing}
+.telas img{flex:0 0 100%;width:100%;height:auto;aspect-ratio:1.6;object-fit:cover;scroll-snap-align:start;scroll-snap-stop:always;pointer-events:none}
+.abas{display:grid;grid-template-columns:repeat(4,1fr);width:min(100%,30rem);margin-top:1.1rem;padding:.3rem;border-radius:1.3rem;background:#071a66;color:var(--luz)}
+.exemplo .abas button{padding:0 .3rem;border-radius:1rem;color:inherit}
+.exemplo .abas button[aria-pressed=true]{background:var(--acento);color:#0a1c5c}
+.legenda{margin-top:.8rem;text-align:center;font-weight:600;text-wrap:balance}
+.conta{max-width:34rem;margin-top:1.6rem;padding:1.1rem 1.3rem 1.2rem;border-radius:1.4rem;background:#f5f7ff;color:#0d1c4d}
+.conta ul{margin:0;padding:0;list-style:none}
+.conta li{display:grid;grid-template-columns:1fr auto 6.4rem;align-items:center;gap:.8rem;padding:.6rem 0;border-bottom:1px solid #d6def5}
+.conta strong,.conta li small{display:block}.conta small{font-size:.84rem;color:#4a5a8c}
+.conta em{font-style:normal;font-size:.84rem;font-weight:700;color:#93460a}
+.conta [data-estado=recebido] em{color:#0c6b36}.conta [data-estado=devolvido] em{color:#a3203c}
+.conta [data-estado=devolvido] small{text-decoration:line-through}
+.conta li button{min-height:44px;border:0;border-radius:.8rem;background:#2358ea;color:#fff;font-weight:700}
+.conta li button:hover{background:#173fb4}
+.conta li:not([data-estado=falta]) button{background:#dfe6fa;color:#173fb4}
+.conta li:not([data-estado=falta]) button:hover{background:#cbd7f7}
+.faixa{height:.7rem;margin:1.1rem 0 .9rem;border-radius:1rem;background:#ffb27a;overflow:hidden}
+.faixa i{display:block;width:33.3%;height:100%;background:#7ddc3c;transition:width .35s}
+.conta dl{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:.6rem;margin:0 0 .8rem}
+.conta dt{font-size:.84rem;color:#4a5a8c}.conta dd{margin:0;font-size:1.35rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+@media(max-width:780px){
+body.plato main>section.capa{grid-template-columns:minmax(0,1fr);padding-block:2rem 3rem;gap:2rem}
+.plato .capa h1{font-size:clamp(2.65rem,10.4vw,4rem)}
+/* No celular, a tela aparece maior e sem o menu lateral, para dar para ler. */
+.moldura{padding:.4rem;border-radius:1.3rem}
+.telas img{aspect-ratio:1/1.02;object-position:63.5% 0}
+.conta{padding:.8rem 1rem 1rem}
+.conta li{grid-template-columns:1fr auto;row-gap:0}.conta li button{grid-area:1/2/3/3;width:6.4rem}.conta li em{grid-area:2/1}
+.conta dl{grid-template-columns:1fr 1fr}
+}

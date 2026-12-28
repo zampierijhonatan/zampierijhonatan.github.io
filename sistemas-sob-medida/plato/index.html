@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platô: o sistema para restaurantes que eu programei | Jhonatan Zampieri</title>
+<meta name="description" content="Veja por dentro a Platô, o sistema para restaurantes que eu programei: pedidos, cozinha, entregas e caixa. Conheça o projeto e peça o seu sistema.">
+<link rel="canonical" href="https://jhonatanzampieri.com.br/sistemas-sob-medida/plato/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Platô: o sistema para restaurantes que eu programei | Jhonatan Zampieri">
+<meta property="og:description" content="Veja por dentro a Platô, o sistema para restaurantes que eu programei: pedidos, cozinha, entregas e caixa. Conheça o projeto e peça o seu sistema.">
+<meta property="og:url" content="https://jhonatanzampieri.com.br/sistemas-sob-medida/plato/">
+<meta property="og:image" content="https://jhonatanzampieri.com.br/img/og-plato.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Programei um sistema inteiro para restaurantes.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="apple-touch-icon" href="../../icone-180.png">
+<link rel="preload" href="../../fontes/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../servicos.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Platô: o sistema para restaurantes que eu programei","url":"https://jhonatanzampieri.com.br/sistemas-sob-medida/plato/","description":"Veja por dentro a Platô, o sistema para restaurantes que eu programei: pedidos, cozinha, entregas e caixa. Conheça o projeto e peça o seu sistema.","areaServed":"Brasil","provider":{"@type":"Person","name":"Jhonatan Zampieri","url":"https://jhonatanzampieri.com.br/","@id":"https://jhonatanzampieri.com.br/#jhonatan"}}</script>
+<script defer src="../../servicos.js"></script>
+<link rel="stylesheet" href="../../especialidades.css">
+<script defer src="../../especialidades.js"></script>
+<script type="module" src="../../plato.js?v=1"></script>
+</head>
+<body class="plato" data-service="sistema">
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header><a class="marca" href="../../"><svg viewBox="9 8.5 46.5 47" aria-hidden="true"><path d="M19 9h9.5v35A11 11 0 0 1 17.5 55H9.5v-9.5h6A3.5 3.5 0 0 0 19 42zM33 9h22v10L43.8 45.5H55V55H33V45L44.2 18.5H33z"/></svg>Jhonatan Zampieri</a><nav aria-label="Serviços"><a href="../../criacao-de-sites/" >Sites</a><a href="../../sistemas-sob-medida/" aria-current="location">Sistemas</a><a href="../../desenvolvimento-de-aplicativos/" >Aplicativos</a></nav><a class="botao" data-zap href="https://wa.me/5519994893504?text=Oi%2C%20Jhonatan!%20Quero%20conversar%20sobre%20um%20sistema%20sob%20medida%2C%20depois%20de%20ver%20a%20Plat%C3%B4.">WhatsApp ↗</a></header>
+<main id="conteudo">
+<section class="capa">
+<div><p class="rotulo">Projeto próprio · Platô</p><h1>Programei um sistema inteiro para restaurantes.</h1><p>A Platô é um produto meu e está no ar. Ela liga o cardápio, a cozinha, as entregas e o caixa. As telas são reais, com dados de demonstração.</p>
+<a href="#orcamento" class="botao">Orçamento pelo WhatsApp ↓</a></div>
+<div class="exemplo"><div class="moldura"><div class="telas" id="telas" tabindex="0" role="group" aria-label="Telas da Platô. Arraste para o lado para ver as outras."><img src="../../img/plato-painel.webp" width="1600" height="1000" alt="Painel da Platô com o total de vendas, os pedidos em aberto e o movimento por hora" fetchpriority="high"><img src="../../img/plato-cozinha.webp" width="1600" height="1000" alt="Tela da cozinha com três pedidos, os pratos, as observações e o tempo de cada um" fetchpriority="low"><img src="../../img/plato-entregas.webp" width="1600" height="1000" alt="Tela de entregas com colunas de recebidos, em preparo, prontos e em rota" fetchpriority="low"><img src="../../img/plato-caixa.webp" width="1600" height="1000" alt="Tela do financeiro com vendas, recebimentos, valores pendentes e devoluções" fetchpriority="low"></div></div>
+<div class="abas" role="group" aria-label="Escolher a tela"><button type="button" data-legenda="O dono vê as vendas e os pedidos num lugar só." aria-pressed="true">Painel</button><button type="button" data-legenda="Cada pedido chega com os pratos, as observações e o tempo." aria-pressed="false">Cozinha</button><button type="button" data-legenda="O pedido muda de coluna até sair para a entrega." aria-pressed="false">Entregas</button><button type="button" data-legenda="O que foi vendido, recebido e devolvido aparece separado." aria-pressed="false">Caixa</button></div>
+<p class="legenda" id="legenda" aria-live="polite">O dono vê as vendas e os pedidos num lugar só.</p></div>
+</section>
+<section class="projeto"><div><p class="rotulo">O que deu mais trabalho</p><h2>Vender não é o mesmo que receber.</h2></div>
+<div><p>O cliente pede agora, mas o dinheiro pode entrar na hora, mais tarde ou voltar para ele. Se o sistema soma tudo junto, o dono conta com um valor que ainda não tem. Receba e devolva os pedidos abaixo e veja as contas se separarem.</p><div class="conta" id="conta"><ul><li data-valor="120" data-estado="recebido"><span><strong>Mesa 4</strong><small>Pix · R$ 120</small></span><em>Recebido</em><button type="button" aria-label="Devolver: Mesa 4">Devolver</button></li><li data-valor="86" data-estado="falta"><span><strong>Entrega</strong><small>Cartão · R$ 86</small></span><em>Falta receber</em><button type="button" aria-label="Receber: Entrega">Receber</button></li><li data-valor="154" data-estado="falta"><span><strong>Mesa 11</strong><small>Paga na mesa · R$ 154</small></span><em>Falta receber</em><button type="button" aria-label="Receber: Mesa 11">Receber</button></li></ul>
+<div class="faixa" aria-hidden="true"><i></i></div>
+<dl aria-live="polite"><div><dt>Vendido</dt><dd id="vendido">R$ 360</dd></div><div><dt>Recebido</dt><dd id="recebido">R$ 120</dd></div><div><dt>Falta receber</dt><dd id="falta">R$ 240</dd></div><div><dt>Devolvido</dt><dd id="devolvido">R$ 0</dd></div></dl><small>Exemplo simplificado, com valores inventados.</small></div><a class="teste" href="../">Ver sistemas sob medida →</a> <a class="teste" href="https://www.platoapp.com.br/" target="_blank" rel="noopener">Abrir o site da Platô ↗</a></div></section>
+<section class="etapas"><div><p class="rotulo">Como funciona</p><h2>O caminho de um pedido</h2></div>
+<ol><li><h3>O cliente escolhe</h3><p>Pelo QR code da mesa, pelo link do restaurante ou com o garçom. O cardápio abre no navegador, sem instalar nada.</p></li>
+<li><h3>A cozinha prepara</h3><p>A tela mostra os pratos, as observações e há quanto tempo o pedido espera.</p></li>
+<li><h3>O pedido sai</h3><p>Para a mesa, para retirada ou para entrega, com o endereço e a forma de pagamento já no pedido.</p></li>
+<li><h3>O caixa confere</h3><p>O pagamento entra no resumo, separado do que ainda falta receber.</p></li></ol></section>
+<section class="combina"><div><p class="rotulo">Quem fez</p><h2>O que é meu neste projeto</h2></div>
+<div><dl><dt>A decisão de criar</dt><dd>Ninguém encomendou a Platô. Vi uma oportunidade nos restaurantes e quis fazer um produto.</dd>
+<dt>A programação</dt><dd>Programei o sistema: cardápio, pedidos, cozinha, entregas e caixa.</dd>
+<dt>O visual</dt><dd>Aqui não trabalhei sozinho. Parte da identidade visual foi criada por outra pessoa.</dd></dl></div></section>
+<section class="combina"><div><p class="rotulo">No seu projeto</p><h2>O que eu levo da Platô para o seu sistema</h2></div>
+<div><dl><dt>As regras do dinheiro vêm primeiro</dt><dd>Antes da tela de pagamento, defino com você o que conta como venda, recebimento e devolução.</dd>
+<dt>Cada pessoa vê a sua parte</dt><dd>Quem prepara vê o que preparar. Quem fecha o caixa vê os valores.</dd>
+<dt>Dá para começar pequeno</dt><dd>Fazemos uma rotina primeiro. As outras entram depois, usando os mesmos dados.</dd></dl><a class="teste" href="#orcamento">Contar o que eu preciso ↓</a></div></section>
+<section id="orcamento"><div><p class="rotulo">Orçamento</p><h2>O que você quer organizar?</h2><p>Atendo todo o Brasil. A opção escolhida prepara uma mensagem para você revisar e me enviar pelo WhatsApp. Eu respondo pessoalmente e preparo sua proposta.</p></div>
+<div><fieldset class="escolha"><legend>Qual assunto quer tratar comigo?</legend>
+<label><input type="radio" name="quero" data-info="Me conte uma tarefa que hoje depende de papel, planilha ou conversa. Eu digo por onde começaria." value="https://wa.me/5519994893504?text=Oi%2C%20Jhonatan!%20Quero%20conversar%20sobre%20um%20sistema%20sob%20medida%20para%20a%20rotina%20da%20minha%20empresa." checked>Uma rotina da minha empresa</label>
+<label><input type="radio" name="quero" data-info="Me conte como você cobra e onde anota os pagamentos. O sistema separa o que foi vendido do que já entrou." value="https://wa.me/5519994893504?text=Oi%2C%20Jhonatan!%20Quero%20conversar%20sobre%20um%20sistema%20para%20controlar%20vendas%20e%20recebimentos." >Vendas e recebimentos</label>
+<label><input type="radio" name="quero" data-info="Mostro a Platô funcionando e vemos se ela atende a sua casa ou se você precisa de algo sob medida." value="https://wa.me/5519994893504?text=Oi%2C%20Jhonatan!%20Quero%20conversar%20sobre%20a%20Plat%C3%B4%20para%20o%20meu%20restaurante." >Tenho um restaurante</label>
+</fieldset><p id="explicacao" aria-live="polite">Me conte uma tarefa que hoje depende de papel, planilha ou conversa. Eu digo por onde começaria.</p><a id="zap-final" class="botao" href="https://wa.me/5519994893504?text=Oi%2C%20Jhonatan!%20Quero%20conversar%20sobre%20um%20sistema%20sob%20medida%20para%20a%20rotina%20da%20minha%20empresa.">Pedir orçamento no WhatsApp ↗</a></div></section>
+<section class="faq"><h2>Perguntas frequentes</h2><div><details><summary>A Platô foi feita para um cliente?</summary><p>Não. É um produto próprio, que eu decidi criar. Por isso posso mostrar as telas por dentro.</p></details>
+<details><summary>Posso ver o sistema funcionando?</summary><p>Pode. O site da Platô tem um cardápio de demonstração aberto. O painel eu mostro em uma conversa.</p></details>
+<details><summary>Os valores das telas são de um restaurante real?</summary><p>Não. Os nomes, os pedidos e os valores foram inventados para a demonstração.</p></details>
+<details><summary>Você faz um sistema parecido para outro tipo de negócio?</summary><p>Faço. Pedido, preparo, entrega e pagamento também existem em lojas, oficinas e confeitarias. Só que o sistema parte da sua rotina, e não da rotina de um restaurante.</p></details>
+<details><summary>Preciso fazer tudo de uma vez?</summary><p>Não. Dá para começar pela tarefa que mais atrapalha e acrescentar as outras depois.</p></details>
+<details><summary>Quanto custa um sistema assim?</summary><p>Depende de quantas rotinas entram, de quem vai acessar e das ligações com outros programas. Você recebe a proposta, com valor e prazo, antes de eu começar.</p></details></div></section>
+</main>
+<footer><a href="../../">← Portfólio de Jhonatan Zampieri</a><nav aria-label="Outros serviços"><a href="../../criacao-de-sites/" >Sites</a><a href="../../sistemas-sob-medida/" aria-current="page">Sistemas</a><a href="../../desenvolvimento-de-aplicativos/" >Aplicativos</a></nav><a data-zap href="https://wa.me/5519994893504?text=Oi%2C%20Jhonatan!%20Quero%20conversar%20sobre%20um%20sistema%20sob%20medida%2C%20depois%20de%20ver%20a%20Plat%C3%B4.">WhatsApp ↗</a><button id="privacidade" type="button">Cookies</button></footer>
+<style>
+#privacidade{background:none;border:0;text-decoration:underline;padding:.4rem;font:inherit}
+#metricas{--alto:2.75rem;position:fixed;inset:auto 0 0;z-index:9999;display:flex;align-items:center;justify-content:center;gap:.4rem 1.2rem;min-height:var(--alto);padding:0 var(--borda) env(safe-area-inset-bottom);background:#071d1b;color:#fff3e4;font:.94rem/1.3 Mona,sans-serif;box-sizing:border-box}
+#metricas[hidden]{display:none}
+#metricas p{margin:0;white-space:nowrap}
+#metricas .curto{display:none}
+#metricas div{display:flex;gap:.3rem}
+#metricas button{min-height:var(--alto);padding:0 .7rem;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:.22em;cursor:pointer}
+/* Com a faixa na tela, os textos do filme e o rodapé sobem o que ela ocupa. */
+html:has(#metricas:not([hidden])) .viva .fala{bottom:calc(2.75rem + 1.1rem + env(safe-area-inset-bottom))}
+html:has(#metricas:not([hidden])) footer{padding-bottom:4.6rem}
+@media(max-width:999px){#metricas{justify-content:space-between;gap:.4rem;font-size:14px}#metricas:not(.completo) .longo{display:none}#metricas:not(.completo) .curto{display:inline}#metricas.completo{flex-wrap:wrap;padding-top:.7rem}#metricas.completo p{white-space:normal}#metricas div{margin-right:-.7rem}#metricas.completo div{margin:0 -.7rem}html:has(#metricas.completo:not([hidden])) footer{padding-bottom:8rem}}
+@media(max-width:389px){#metricas:not(.completo){font-size:13px}#metricas:not(.completo) button{padding:0 .5rem}#metricas:not(.completo) div{gap:0;margin-right:-.5rem}}
+@media(prefers-reduced-motion:no-preference){.viva .fala{transition:bottom .3s}}
+@media(max-height:480px){#metricas{--alto:2rem}html:has(#metricas:not([hidden])) .viva .fala{bottom:2.3rem}}
+</style>
+<aside id="metricas" hidden aria-label="Preferências de cookies">
+  <p><span class="longo">Posso usar cookies do Google Analytics para medir visitas, serviços de interesse e cliques no WhatsApp?</span><span class="curto">Cookies do Google Analytics?</span></p>
+  <div><button type="button" value="no">Recusar</button><button type="button" value="yes">Aceitar</button></div>
+</aside>
+
+</body></html>
