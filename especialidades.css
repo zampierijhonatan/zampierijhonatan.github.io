@@ -57,3 +57,42 @@ body main>section.capa{grid-template-columns:minmax(0,1fr);padding-block:2rem 4r
 .capa h1{font-size:clamp(2.65rem,10vw,4rem)}
 }
 
+/* Sites com produto em 3D */
+body.vitrine{--base:#34130a;--halo:#b5562b;--acento:#ffc890}
+body.vitrine main>section.capa{grid-template-columns:.86fr 1fr;padding-block:1.6rem 2.4rem;background:var(--base);position:relative;isolation:isolate;overflow:hidden}
+.vitrine .exemplo:before{content:"";position:absolute;z-index:-1;inset:-45% -60%;background:radial-gradient(closest-side,var(--halo),transparent)}
+body.vitrine main>section.projeto{background:#4a2012}
+body.vitrine main>.etapas{background:#5e2a17}
+body.vitrine main>.combina{background:#3f1a0e}
+body.vitrine main>.combina+.combina{background:#34130a;border-top-color:#ffffff1f}
+body.vitrine main>#orcamento{background:#4a2012}
+body.vitrine main>.faq,body.vitrine footer{background:#2a0f08}
+.vitrine .etapas li:before,.vitrine main .rotulo{color:var(--acento)}
+.giro{position:relative;width:min(100%,64vh);aspect-ratio:1}
+.giro img,.giro canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.giro img{object-fit:contain;transition:opacity .35s}
+.giro canvas{opacity:0;pointer-events:none;cursor:grab;touch-action:pan-y;border-radius:1rem;transition:opacity .35s}
+.giro canvas:active{cursor:grabbing}
+.vivo img{opacity:0}.vivo canvas{opacity:1;pointer-events:auto}
+.gesto{margin:-.4rem 0 .9rem;font-weight:650;text-align:center;text-wrap:balance;visibility:hidden}
+.vivo+.gesto{visibility:visible}
+.comandos{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem}
+.cores{display:flex;align-items:center;gap:1rem;padding:.35rem .6rem .35rem 1.3rem;border-radius:3rem;background:#1c0a05;color:var(--luz)}
+.cores output{min-width:5.2em;font-weight:650}.cores div{display:flex}
+.cores button{width:44px;border-radius:50%;border:6px solid transparent;background:var(--cor) padding-box}
+.cores button[aria-pressed=true]{outline:2px solid var(--luz);outline-offset:-3px}
+.exemplo #portas{min-height:3.4rem;padding:0 1.5rem;border-radius:3rem;background:var(--luz);color:#2b0f06;font-weight:700}
+.exemplo:not(:has(.vivo)) #portas{display:none}
+.recado{width:fit-content;margin:1.6rem 0;padding:.9rem 1.2rem;border-radius:4px 1.2rem 1.2rem;background:#dff7cf;color:#10240f}
+.etapas ol{display:grid;gap:1.9rem;margin:0;padding:0;list-style:none;counter-reset:e}
+.etapas li{counter-increment:e;display:grid;grid-template-columns:3rem 1fr}
+.etapas li:before{content:counter(e);grid-row:1/3;color:var(--brasa);font-size:2.4rem;font-weight:820;font-stretch:75%;line-height:1}
+.etapas h3,.combina dt{margin:0;font-size:1.35rem;font-weight:750;line-height:1.25}
+.etapas li p{margin:.35rem 0 0}
+.combina dl{display:grid;margin:0}.combina dd{max-width:43ch;margin:.35rem 0 1.6rem}
+@media(max-width:780px){
+body.vitrine main>section.capa{grid-template-columns:minmax(0,1fr);padding-block:1.6rem 3rem;gap:.6rem}
+.vitrine .exemplo:before{inset:-12% -45%}
+.giro{width:min(100%,520px)}.gesto{margin-top:0}
+.etapas li{grid-template-columns:2.4rem 1fr}
+}
