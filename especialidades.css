@@ -175,6 +175,8 @@ body.apo main>section.capa{grid-template-columns:.62fr 1fr;gap:5%;padding-block:
 .apo .exemplo:before{content:"";position:absolute;z-index:-1;inset:-25% -40%;background:radial-gradient(closest-side,var(--halo),transparent)}
 .apo .capa h1{font-size:clamp(2.8rem,4.6vw,5.9rem)}
 body.apo main>section.projeto{background:#46208f}
+body.apo main>.evolucao{align-items:center;background:#381878}
+.evolucao img{display:block;justify-self:start;width:min(100%,27rem);height:auto;border-radius:1.6rem;box-shadow:0 0 0 1.5px #b98cff,0 1.6rem 3rem #12053a80}
 body.apo main>.etapas{background:#5a2ab4}
 body.apo main>.combina{background:#46208f}
 body.apo main>.combina+.combina{background:#381878}
